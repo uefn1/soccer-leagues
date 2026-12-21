@@ -4,7 +4,7 @@ country,league,無料配信,配信サービス名,URL
 韓国,K League 2,⚪︎,K LEAGUE TV（韓国国外：全試合無料ライブ）,https://tv.kleague.com/
 インド,Indian Super League,⚪︎,MG Indian Super League (YouTube),https://www.youtube.com/@IndianSuperLeague
 インド,Indian Football League (旧I-League),⚪︎,Unite8 Sports (YouTube・全試合無料),https://www.youtube.com/@Unite8Sports_Official
-インドネシア,Liga 1,×,,
+インドネシア,Liga 1,△,Indosiar（インドネシア国内：一部試合を無料テレビ放送）・Vidio（全試合配信、一部有料）,https://www.indosiar.com/
 タイ,Thai League 1,×,,
 マレーシア,Malaysia Super League,×,,
 ベトナム,V.League 1,×,,
@@ -14,7 +14,7 @@ country,league,無料配信,配信サービス名,URL
 イングランド,National League,×,,
 イングランド,National League North,×,,
 イングランド,National League South,×,,
-スコットランド,Scottish Championship,×,,
+スコットランド,Scottish Championship,△,BBC Scotland / BBC iPlayer（英国：年間最大30試合無料）,https://www.bbc.co.uk/iplayer
 ウェールズ,Cymru Premier,△,S4C / S4C Clic / BBC iPlayer / Sgorio YouTube（英国：選択試合無料）・Cymru Football TV（全試合有料）,https://www.youtube.com/@sgorio
 アイルランド,League of Ireland Premier Division,△,Virgin Media Television / Virgin Media Player（アイルランド：各節1試合無料）,https://www.virginmediatelevision.ie/play/watch-league-of-ireland-live-tv/
 北アイルランド,NIFL Premiership,△,BBC Sport NI / BBC iPlayer（北アイルランド：年間30試合無料）・NIFL TV（全試合は有料）,https://www.bbc.co.uk/sport/northern-ireland
