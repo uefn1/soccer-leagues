@@ -1,25 +1,25 @@
 country,league,無料配信,配信試合数,視聴可能地域,配信サービス名,URL
-日本,Jリーグ,△,一部試合,公式情報で未確認,,
-韓国,K League 1,⚪︎,全試合,韓国国外（全試合無料）,K LEAGUE TV（韓国国外：全試合無料ライブ）,https://tv.kleague.com/
-韓国,K League 2,⚪︎,全試合,韓国国外（全試合無料）,K LEAGUE TV（韓国国外：全試合無料ライブ）,https://tv.kleague.com/
-インド,Indian Super League,⚪︎,全試合,全世界向け（2026/27年YouTube国際配信発表・国別制限は未確認）,MG Indian Super League (YouTube・全試合無料／国際配信),https://www.youtube.com/@IndianSuperLeague
-インド,Indian Football League (旧I-League),⚪︎,全試合,全世界（YouTubeの地域制限は未確認）,Unite8 Sports (YouTube・全試合無料),https://www.youtube.com/@Unite8Sports_Official
-インドネシア,Liga 1,△,一部試合,インドネシア国内,Indosiar（インドネシア国内：一部試合を無料テレビ放送）・Vidio（全試合配信、一部有料）,https://www.indosiar.com/
-タイ,Thai League 1,×,,,,
+日本,Jリーグ,△,"一部試合（日本）／J1全試合（海外対象地域）","日本：DAZN Freemium・ABEMA等の一部無料対象試合／海外：日本・権利販売地域を除く全世界（J1）","J.LEAGUE International（YouTube：海外向けJ1ライブ）・DAZN Freemium / ABEMA（日本：対象試合）・BG SPORTS（タイ）・VTV（ベトナム）・Stan Sport（豪州）・K-BALL（中国）・MyTV Super（香港）・M Plus（マカオ）・KRT（トルコ）・Canal Zico 10（ブラジル）",https://www.jleague.jp/corporate/activities/various_rights/
+韓国,K League 1,⚪︎,全試合,公式放送局がない国・地域（無料登録）／香港・タイ・ベトナム・豪州・中国・CIS等は地域別放送局,K LEAGUE TV（放送局のない地域：全試合無料ライブ）・TVB（香港）・BG SPORTS（タイ）・TV360（ベトナム）・Stan Sport（豪州）・K-Ball等（中国）・TV START（CIS）,https://tv.kleague.com/
+韓国,K League 2,⚪︎,全試合,公式放送局がない国・地域（無料登録）／地域別放送局の対象国は除外,K LEAGUE TV（放送局のない地域：全試合無料ライブ）・各国の地域別放送局,https://tv.kleague.com/
+インド,Indian Super League,⚪︎,全163試合,全世界（YouTube公式配信。国別制限は要確認）,MG Indian Super League公式YouTube（全163試合ライブ無料）・Sony Sports Network（インド国内TV）・SonyLIV（有料）,https://www.youtube.com/@IndianSuperLeague
+インド,Indian Football League,⚪︎,全試合,インド国内（国外視聴可否は未確認）,Unite8 Sports公式YouTube（全試合無料）・DD Sports（全試合無料テレビ）・WAVES（無料配信）・Z5,https://www.youtube.com/@Unite8Sports_Official
+インドネシア,BRI Super League,△,毎週5〜9試合（無料放送枠）,インドネシア国内（国外向け無料フルマッチは未確認）,Indosiar（無料テレビ：週5〜9試合）・Vidio Premier（全試合／有料枠あり）,https://www.indosiar.com/
+タイ,Thai League 1,△,一部試合,タイ国内（MONOMAX SPORTS TV無料放送対象）／AIS PLAY・MONOMAXの配信地域,MONOMAX SPORTS TV（地上波CH29：選択試合無料）・AIS PLAY / MONOMAX（全試合・有料プラン）,https://www.monomax.me/
 マレーシア,Malaysia Super League,×,,,,
-ベトナム,V.League 1,×,,,,
-香港,Hong Kong Premier League,△,一部試合,香港,on.cc / 香港本地免費電視（香港：ライブ配信・一部無料放送）,https://www.hkfa.com/news/latest-news/22571/detail
-ジョージア,Erovnuli Liga,△,一部試合,要確認（公式YouTubeの配信対象地域が未確認）,Erovnuli Liga公式YouTube（ライブ配信あり・対象試合/地域は要確認）,https://www.youtube.com/@ErovnuliLiga
-アルメニア,Armenian Premier League,×,,,,
-アゼルバイジャン,Azerbaijan Premier League,△,各節1試合,アゼルバイジャン,Idman TV（アゼルバイジャン：各節1試合無料）,https://idmantv.az/
-トルコ,TFF 1. Lig,×,,,,
+ベトナム,V.League 1,△,一部試合,ベトナム国内,VTV6 / VTVgo（選択試合無料）・FPT Play / TV360（全試合配信・契約条件あり）,https://vpf.vn/season/v-league-2027/
+香港,Hong Kong Premier League,△,一部試合,香港（on.ccライブ配信・RTHK TV31無料テレビ選択試合）,on.cc（公式ライブ配信）・RTHK TV31（無料テレビ：選択試合）,https://www.hkfa.com/news/latest-news/22571/detail
+ジョージア,Erovnuli Liga,△,一部試合,YouTube（国別の地域制限は未確認）,Crystalbet Erovnuli Liga公式YouTube（フル試合ライブ配信）,https://www.youtube.com/@ErovnuliLiga
+アルメニア,Armenian Premier League,△,一部試合,アルメニア・エレバン市内（Free News TVの放送対象地域）,Free News TV（選択試合無料放送）,https://armenpress.am/en/article/1257470
+アゼルバイジャン,Misli Premier League,△,各節1試合,アゼルバイジャン,Idman TV（各節1試合無料）・CBC Sport（他試合）,https://idmantv.az/
+トルコ,TFF 1. Lig,△,一部試合,トルコ（TRT Spor / tabiiの無料対象試合）・tabii提供対象国の一部,TRT Spor（選択試合無料テレビ）・tabii（選択試合無料配信）・beIN Sports（全試合有料）,https://www.trtspor.com.tr/
 キプロス,Cypriot First Division,×,,,,
-サウジアラビア,Saudi First Division,⚪︎,全試合,中東・北アフリカの対象地域（Thmanyah）／Arabsat Badr 8受信地域,Thmanyah（中東・北アフリカの対象地域：全試合無料配信・SD画質／Arabsat Badr 8衛星放送）,https://thmanyah.com/
-UAE,UAE First Division League,⚪︎,全試合,DAZN提供対象地域（国別要確認）／UAE（Sharjah Sports）,DAZN（全試合無料・地域制限あり）・Sharjah Sports（UAE国内：一部試合無料放送）,https://www.dazn.com/
+サウジアラビア,Yelo League（Saudi First Division）,×,,,,
+UAE,UAE First Division League,⚪︎,全試合,DAZN提供対象国（国別に視聴可否が異なる）／UAE国内（Sharjah Sports）,DAZN（全試合無料・国別提供差あり）・Sharjah Sports（UAE国内：選択試合無料）,https://www.dazn.com/
 カタール,Qatar Second Division,△,一部試合,カタール（オンラインは地域制限の可能性）,Al Kass（カタール：2026/27 Jetour League公式放送局・無料放送／オンライン視聴は地域制限の可能性）,https://shoof.alkass.net/
-カタール,Qatar Stars League,△,全試合,カタール（オンラインは地域制限の可能性）,Al Kass（全試合放送・無料ライブ配信／オンライン視聴は地域制限の可能性）,https://shoof.alkass.net/
+カタール,Qatar Stars League,⚪︎,全試合,中東・北アフリカ（衛星放送）／Shoof公式ライブ配信（国外視聴可否は未確認）,Al Kass（全試合無料放送・Shoof公式ライブ配信）,https://shoof.alkass.net/
 イラク,Iraqi Premier League,×,,,,
-ヨルダン,Jordan Pro League,×,,,,
+ヨルダン,Jordan Pro League,⚪︎,全試合（協会発表）,YouTube（国外視聴可否は国別制限を要確認）,Jordan Football Association公式YouTube（リーグ戦ライブ配信）,https://www.youtube.com/@JordanFA
 レバノン,Lebanese Premier League,×,,,,
 オマーン,Oman Professional League,×,,,,
 バングラデシュ,Bangladesh Premier League,×,,,,
