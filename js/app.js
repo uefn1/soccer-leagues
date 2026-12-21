@@ -1,77 +1,217 @@
-let leagues=[];
-fetch("./data/leagues.csv",{cache:"no-store"}).then(r=>{if(!r.ok)throw new Error("CSVの読み込みに失敗");return r.text()}).then(text=>{leagues=parseCSV(text);render()}).catch(error=>{console.error(error);const out=document.getElementById("leagueResults");if(out)out.textContent="リーグデータを読み込めませんでした。再読み込みしてください。";});
+const tableBody = document.getElementById("leagueTableBody");
+const searchInput = document.getElementById("leagueSearch");
+const summary = document.getElementById("leagueSummary");
+let leagues = [];
 
-// CSV parser supports quoted fields, escaped quotes, and BOM.
-function parseCSV(text){
-  text=text.replace(/^\uFEFF/,"");
-  const rows=[];let row=[],field="",quoted=false;
-  for(let i=0;i<text.length;i++){
-    const c=text[i];
-    if(quoted){
-      if(c==='"'&&text[i+1]==='"'){field+='"';i++}
-      else if(c==='"')quoted=false;
-      else field+=c;
-    }else if(c==='"')quoted=true;
-    else if(c===","){row.push(field);field=""}
-    else if(c==="\n"||c==="\r"){
-      if(c==="\r"&&text[i+1]==="\n")i++;
-      row.push(field);field="";
-      if(row.some(v=>v.trim()))rows.push(row);
-      row=[];
-    }else field+=c;
-  }
-  if(field.length||row.length){row.push(field);rows.push(row)}
-  return rows.slice(1).filter(r=>r.length>=2).map(r=>({
-    country:(r[0]||"").trim(),league:(r[1]||"").trim(),
-    service:(r[2]||"").trim(),url:(r[3]||"").trim()
-  }));
-}
-const input=document.getElementById("leagueSearch"),out=document.getElementById("leagueResults");
-function render(){
-  const q=input.value.trim().toLowerCase();out.innerHTML="";if(!q)return;
-  leagues.filter(x=>(x.country+" "+x.league+" "+x.service).toLowerCase().includes(q)).slice(0,25).forEach(x=>{
-    const box=document.createElement("article");box.className="card";
-    const h=document.createElement("h3");h.textContent=x.country+"｜"+x.league;box.appendChild(h);
-    if(x.service){
-      const p=document.createElement("p");p.textContent="配信サービス："+x.service;box.appendChild(p);
-      if(x.url){
-        try{const parsed=new URL(x.url);if(parsed.protocol==="https:"||parsed.protocol==="http:"){
-          const a=document.createElement("a");a.className="link";a.href=parsed.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent="配信サービスを開く ↗";box.appendChild(a);
-        }}catch(e){console.warn("CSVのURLが不正です:",x.url)}
+function parseCSV(source) {
+  const text = source.replace(/^\uFEFF/, "");
+  const rows = [];
+  let row = [];
+  let field = "";
+  let quoted = false;
+
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    if (quoted) {
+      if (char === '"' && text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else if (char === '"') {
+        quoted = false;
+      } else {
+        field += char;
       }
-    }else{
-      ["無料フルマッチ 公式配信","free full match live stream official","full match replay free official"].forEach(term=>{
-        const a=document.createElement("a");a.className="link";a.target="_blank";a.rel="noopener noreferrer";a.textContent="検索："+term;
-        a.href="https://www.google.com/search?q="+encodeURIComponent('"'+x.league+'" '+term);box.appendChild(a);
-      });
-      const yt=document.createElement("a");yt.className="link";yt.target="_blank";yt.rel="noopener noreferrer";yt.textContent="YouTubeでリーグ名検索";
-      yt.href="https://www.youtube.com/results?search_query="+encodeURIComponent(x.league+" full match official");box.appendChild(yt);
+    } else if (char === '"' && field.length === 0) {
+      quoted = true;
+    } else if (char === ",") {
+      row.push(field);
+      field = "";
+    } else if (char === "\n" || char === "\r") {
+      if (char === "\r" && text[i + 1] === "\n") i++;
+      row.push(field);
+      field = "";
+      if (row.some(value => value.trim() !== "")) rows.push(row);
+      row = [];
+    } else {
+      field += char;
     }
-    out.appendChild(box);
-  });
-}
-input.addEventListener("input",render);
+  }
 
-// Site version marker. update.txt is checked without HTTP cache on every visit.
-const SITE_VERSION="2026-12-21-03";
-const versionStatus=document.getElementById("versionStatus");
-async function checkSiteVersion(){
-  try{
-    const response=await fetch("./update.txt?check="+Date.now(),{cache:"no-store"});
-    if(!response.ok)throw new Error("更新情報を取得できません");
-    const latest=(await response.text()).split(/\r?\n/)[0].trim();
-    if(versionStatus)versionStatus.textContent="サイト版: "+SITE_VERSION+" / 最新版: "+latest;
-    if(latest!==SITE_VERSION){
-      if(versionStatus)versionStatus.textContent="新しいサイト版があります。キャッシュを削除して更新してください。";
-      const refresh=document.getElementById("refreshLatest");if(refresh)refresh.hidden=false;
+  if (field.length > 0 || row.length > 0) {
+    row.push(field);
+    if (row.some(value => value.trim() !== "")) rows.push(row);
+  }
+  if (rows.length < 2) throw new Error("CSVにデータ行がありません");
+
+  const headers = rows[0].map(value => value.trim().toLowerCase());
+  const countryIndex = headers.indexOf("country");
+  const leagueIndex = headers.indexOf("league");
+  const serviceIndex = headers.indexOf("配信サービス名");
+  const urlIndex = headers.indexOf("url");
+  if (countryIndex < 0 || leagueIndex < 0) {
+    throw new Error("CSVのヘッダーに country / league がありません");
+  }
+
+  return rows.slice(1).map(values => ({
+    country: (values[countryIndex] || "").trim(),
+    league: (values[leagueIndex] || "").trim(),
+    service: serviceIndex < 0 ? "" : (values[serviceIndex] || "").trim(),
+    url: urlIndex < 0 ? "" : (values[urlIndex] || "").trim()
+  })).filter(item => item.country || item.league);
+}
+
+function safeHttpUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function appendCell(row, value) {
+  const cell = document.createElement("td");
+  cell.textContent = value || "—";
+  row.appendChild(cell);
+  return cell;
+}
+
+function renderLeagues() {
+  if (!tableBody || !searchInput) return;
+  const query = searchInput.value.trim().toLocaleLowerCase();
+  const filtered = leagues.filter(item =>
+    [item.country, item.league, item.service, item.url]
+      .join(" ").toLocaleLowerCase().includes(query)
+  );
+
+  tableBody.replaceChildren();
+  if (filtered.length === 0) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 4;
+    cell.className = "table-message";
+    cell.textContent = "該当するリーグはありません。";
+    row.appendChild(cell);
+    tableBody.appendChild(row);
+  } else {
+    const fragment = document.createDocumentFragment();
+    filtered.forEach(item => {
+      const row = document.createElement("tr");
+      appendCell(row, item.country);
+      appendCell(row, item.league);
+      appendCell(row, item.service);
+
+      const urlCell = document.createElement("td");
+      const safeUrl = safeHttpUrl(item.url);
+      if (safeUrl) {
+        const link = document.createElement("a");
+        link.href = safeUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "開く ↗";
+        link.setAttribute("aria-label", item.service
+          ? item.service + " の公式サイトを開く"
+          : item.league + " の配信URLを開く");
+        urlCell.appendChild(link);
+      } else {
+        urlCell.textContent = "—";
+      }
+      row.appendChild(urlCell);
+      fragment.appendChild(row);
+    });
+    tableBody.appendChild(fragment);
+  }
+
+  summary.textContent = query
+    ? "全" + leagues.length + "件中 " + filtered.length + "件を表示"
+    : leagues.length + "件を表示中（data/leagues.csv）";
+}
+
+async function loadLeagues() {
+  try {
+    const response = await fetch("./data/leagues.csv", { cache: "no-store" });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    leagues = parseCSV(await response.text());
+    renderLeagues();
+  } catch (error) {
+    console.error("リーグCSVの読み込みに失敗しました:", error);
+    summary.textContent = "CSVデータを読み込めませんでした。";
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 4;
+    cell.className = "table-message";
+    cell.textContent = "リーグデータの読み込みに失敗しました。ページを再読み込みしてください。";
+    row.appendChild(cell);
+    tableBody.replaceChildren(row);
+  }
+}
+
+if (searchInput) searchInput.addEventListener("input", renderLeagues);
+loadLeagues();
+
+// update.txt is the authoritative release manifest; the HTML meta tag
+// identifies the version of the currently loaded page.
+const versionStatus = document.getElementById("versionStatus");
+const refreshButton = document.getElementById("refreshLatest");
+const currentVersion = document.querySelector('meta[name="site-version"]')?.content?.trim();
+
+async function checkSiteVersion() {
+  try {
+    const response = await fetch("./update.txt?check=" + Date.now(), {
+      cache: "no-store",
+      credentials: "same-origin"
+    });
+    if (!response.ok) throw new Error("update.txt HTTP " + response.status);
+
+    const manifestText = await response.text();
+    const manifest = {};
+    manifestText.split(/\r?\n/).forEach(line => {
+      const separator = line.indexOf("=");
+      if (separator > 0) {
+        manifest[line.slice(0, separator).trim()] = line.slice(separator + 1).trim();
+      }
+    });
+
+    const latestVersion = manifest.version;
+    if (!latestVersion) throw new Error("update.txtにversionがありません");
+
+    const updatedAt = manifest.updated_at || "記載なし";
+    if (latestVersion === currentVersion) {
+      versionStatus.textContent = "最新版です · v" + latestVersion + " · 更新日: " + updatedAt;
+      refreshButton.hidden = true;
+    } else {
+      versionStatus.textContent = "新しいバージョンがあります · 現在: " +
+        (currentVersion || "不明") + " · 最新: " + latestVersion;
+      refreshButton.hidden = false;
     }
-  }catch(error){if(versionStatus)versionStatus.textContent="更新情報を確認できませんでした。";console.warn(error)}
+  } catch (error) {
+    versionStatus.textContent = "更新情報を確認できませんでした。";
+    console.warn("サイト更新チェックに失敗しました:", error);
+  }
 }
-async function clearSiteCacheAndReload(){
-  if("caches" in window){try{for(const key of await caches.keys())await caches.delete(key)}catch(e){console.warn(e)}}
-  if("serviceWorker" in navigator){try{for(const registration of await navigator.serviceWorker.getRegistrations())await registration.unregister()}catch(e){console.warn(e)}}
-  const url=new URL(location.href);url.searchParams.set("forceReload",Date.now().toString());location.replace(url.toString());
+
+async function refreshToLatest() {
+  refreshButton.disabled = true;
+  refreshButton.textContent = "再読み込み中...";
+  try {
+    if ("caches" in window) {
+      const cacheNames = await caches.keys();
+      await Promise.all(cacheNames.map(name => caches.delete(name)));
+    }
+    if ("serviceWorker" in navigator) {
+      const registrations = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(registrations.map(registration => registration.unregister()));
+    }
+  } catch (error) {
+    console.warn("サイトキャッシュの削除に失敗しました:", error);
+  }
+
+  // Cache Storage / service workers are cleared above. A unique page URL
+  // plus versioned CSS/JS URLs ensures the browser requests current assets.
+  const url = new URL(window.location.href);
+  url.searchParams.set("refresh", Date.now().toString());
+  window.location.replace(url.toString());
 }
-const refreshButton=document.getElementById("refreshLatest");
-if(refreshButton)refreshButton.addEventListener("click",clearSiteCacheAndReload);
+
+if (refreshButton) refreshButton.addEventListener("click", refreshToLatest);
 checkSiteVersion();
