@@ -84,6 +84,7 @@ function appendCell(row, value) {
 
 function renderLeagues() {
   if (!tableBody || !searchInput) return;
+  const mobileList = document.getElementById("leagueMobileList");
   const query = searchInput.value.trim().toLocaleLowerCase();
   const filtered = leagues.filter(item =>
     [item.country, item.league, item.freeStatus, item.broadcastCount, item.region, item.service, item.url]
@@ -91,6 +92,8 @@ function renderLeagues() {
   );
 
   tableBody.replaceChildren();
+  if (mobileList) mobileList.replaceChildren();
+
   if (filtered.length === 0) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
@@ -99,8 +102,15 @@ function renderLeagues() {
     cell.textContent = "該当するリーグはありません。";
     row.appendChild(cell);
     tableBody.appendChild(row);
+    if (mobileList) {
+      const empty = document.createElement("p");
+      empty.className = "mobile-empty";
+      empty.textContent = "該当するリーグはありません。";
+      mobileList.appendChild(empty);
+    }
   } else {
     const fragment = document.createDocumentFragment();
+    const mobileFragment = document.createDocumentFragment();
     filtered.forEach(item => {
       const row = document.createElement("tr");
       appendCell(row, item.country);
@@ -111,8 +121,8 @@ function renderLeagues() {
       appendCell(row, item.region);
       appendCell(row, item.service);
 
-      const urlCell = document.createElement("td");
       const safeUrl = safeHttpUrl(item.url);
+      const urlCell = document.createElement("td");
       if (safeUrl) {
         const link = document.createElement("a");
         link.href = safeUrl;
@@ -128,13 +138,71 @@ function renderLeagues() {
       }
       row.appendChild(urlCell);
       fragment.appendChild(row);
+
+      if (mobileList) {
+        const card = document.createElement("article");
+        card.className = "league-mobile-card";
+        const top = document.createElement("div");
+        top.className = "mobile-card-top";
+        const country = document.createElement("span");
+        country.className = "mobile-country";
+        country.textContent = item.country || "国・地域不明";
+        const status = document.createElement("span");
+        status.className = "mobile-status";
+        status.dataset.status = item.freeStatus === "⚪︎" || item.freeStatus === "○" ? "all"
+          : item.freeStatus === "△" ? "partial" : item.freeStatus === "×" ? "none" : "unknown";
+        status.textContent = item.freeStatus || "未確認";
+        top.append(country, status);
+
+        const title = document.createElement("h3");
+        title.className = "mobile-league-name";
+        title.textContent = item.league || "リーグ名不明";
+
+        const details = document.createElement("dl");
+        details.className = "mobile-details";
+        [
+          ["配信試合数", item.broadcastCount],
+          ["視聴可能地域", item.region],
+          ["配信サービス", item.service]
+        ].forEach(([label, value]) => {
+          const group = document.createElement("div");
+          group.className = "mobile-detail";
+          const dt = document.createElement("dt");
+          dt.textContent = label;
+          const dd = document.createElement("dd");
+          dd.textContent = value || "—";
+          group.append(dt, dd);
+          details.appendChild(group);
+        });
+
+        card.append(top, title, details);
+        if (safeUrl) {
+          const action = document.createElement("a");
+          action.className = "mobile-watch-link";
+          action.href = safeUrl;
+          action.target = "_blank";
+          action.rel = "noopener noreferrer";
+          action.textContent = "配信サイトを開く ↗";
+          action.setAttribute("aria-label", item.service
+            ? item.service + " の公式サイトを開く"
+            : item.league + " の配信URLを開く");
+          card.appendChild(action);
+        } else {
+          const unavailable = document.createElement("span");
+          unavailable.className = "mobile-no-link";
+          unavailable.textContent = "配信URL未登録";
+          card.appendChild(unavailable);
+        }
+        mobileFragment.appendChild(card);
+      }
     });
     tableBody.appendChild(fragment);
+    if (mobileList) mobileList.appendChild(mobileFragment);
   }
 
   summary.textContent = query
     ? "全" + leagues.length + "件中 " + filtered.length + "件を表示"
-    : leagues.length + "件を表示中（2026シーズン版）";
+    : leagues.length + "件を表示中（2026/2027シーズン）";
 }
 
 async function loadLeagues() {
