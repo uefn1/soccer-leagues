@@ -139,9 +139,12 @@ function renderLeagues() {
 
 async function loadLeagues() {
   try {
-    const response = await fetch("./data/2026/leagues.csv", { cache: "no-store" });
-    if (!response.ok) throw new Error("HTTP " + response.status);
-    leagues = parseCSV(await response.text());
+    const continentFiles = ["asia.csv", "europe.csv", "africa.csv", "north-central-america.csv", "south-america.csv", "oceania.csv"];
+    const responses = await Promise.all(continentFiles.map(file => fetch("./data/2026/" + file, { cache: "no-store" })));
+    const failed = responses.find(response => !response.ok);
+    if (failed) throw new Error("HTTP " + failed.status);
+    const sources = await Promise.all(responses.map(response => response.text()));
+    leagues = sources.flatMap(source => parseCSV(source));
     renderLeagues();
   } catch (error) {
     console.error("リーグCSVの読み込みに失敗しました:", error);
