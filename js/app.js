@@ -1,9 +1,12 @@
 const tableBody = document.getElementById("leagueTableBody");
 const searchInput = document.getElementById("leagueSearch");
 const summary = document.getElementById("leagueSummary");
+const continentFilter = document.getElementById("continentFilter");
+const statusFilter = document.getElementById("statusFilter");
+const clearFilters = document.getElementById("clearFilters");
 let leagues = [];
 
-function parseCSV(source) {
+function parseCSV(source, continent) {
   const text = source.replace(/^\uFEFF/, "");
   const rows = [];
   let row = [];
@@ -56,6 +59,7 @@ function parseCSV(source) {
   }
 
   return rows.slice(1).map(values => ({
+    continent,
     country: (values[countryIndex] || "").trim(),
     league: (values[leagueIndex] || "").trim(),
     freeStatus: freeIndex < 0 ? "" : (values[freeIndex] || "").trim(),
@@ -86,10 +90,22 @@ function renderLeagues() {
   if (!tableBody || !searchInput) return;
   const mobileList = document.getElementById("leagueMobileList");
   const query = searchInput.value.trim().toLocaleLowerCase();
-  const filtered = leagues.filter(item =>
-    [item.country, item.league, item.freeStatus, item.broadcastCount, item.region, item.service, item.url]
-      .join(" ").toLocaleLowerCase().includes(query)
-  );
+  const selectedContinent = continentFilter?.value || "";
+  const selectedStatus = statusFilter?.value || "";
+  const normalizeStatus = value => {
+    const status = (value || "").trim();
+    if (["⚪︎", "⚪", "○", "◯", "〇"].includes(status)) return "all";
+    if (status === "△") return "partial";
+    if (status === "×" || status === "✕" || status.toLowerCase() === "x") return "none";
+    return "unknown";
+  };
+  const filtered = leagues.filter(item => {
+    const matchesSearch = [item.country, item.league, item.freeStatus, item.broadcastCount, item.region, item.service, item.url]
+      .join(" ").toLocaleLowerCase().includes(query);
+    const matchesContinent = !selectedContinent || item.continent === selectedContinent;
+    const matchesStatus = !selectedStatus || normalizeStatus(item.freeStatus) === selectedStatus;
+    return matchesSearch && matchesContinent && matchesStatus;
+  });
 
   tableBody.replaceChildren();
   if (mobileList) mobileList.replaceChildren();
@@ -200,7 +216,8 @@ function renderLeagues() {
     if (mobileList) mobileList.appendChild(mobileFragment);
   }
 
-  summary.textContent = query
+  const hasFilter = query || selectedContinent || selectedStatus;
+  summary.textContent = hasFilter
     ? "全" + leagues.length + "件中 " + filtered.length + "件を表示"
     : leagues.length + "件を表示中（2026/2027シーズン）";
 }
@@ -212,7 +229,7 @@ async function loadLeagues() {
     const failed = responses.find(response => !response.ok);
     if (failed) throw new Error("HTTP " + failed.status);
     const sources = await Promise.all(responses.map(response => response.text()));
-    leagues = sources.flatMap(source => parseCSV(source));
+    leagues = sources.flatMap((source, index) => parseCSV(source, continentFiles[index].replace(".csv", "")));
     renderLeagues();
   } catch (error) {
     console.error("リーグCSVの読み込みに失敗しました:", error);
@@ -228,6 +245,14 @@ async function loadLeagues() {
 }
 
 if (searchInput) searchInput.addEventListener("input", renderLeagues);
+if (continentFilter) continentFilter.addEventListener("change", renderLeagues);
+if (statusFilter) statusFilter.addEventListener("change", renderLeagues);
+if (clearFilters) clearFilters.addEventListener("click", () => {
+  if (searchInput) searchInput.value = "";
+  if (continentFilter) continentFilter.value = "";
+  if (statusFilter) statusFilter.value = "";
+  renderLeagues();
+});
 loadLeagues();
 
 // update.txt is the authoritative release manifest; the HTML meta tag
