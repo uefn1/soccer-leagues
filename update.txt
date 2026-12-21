@@ -1,8 +1,8 @@
-version=2026-12-21-06
+version=2026-12-21-07
 updated_at=2026-12-21 (JST)
 data_source=data/2026/leagues.csv
 free_status_rule=⚪︎: all matches free; △: selected matches free; ×: no confirmed free full-match stream (highlights-only also ×)
 free_status_checked_at=2026-12-21
-season_label=2026シーズン版
+season_label=2026/2027シーズン版
 season_archive_pattern=data/YYYY/leagues.csv
 search_fallbacks=disabled
