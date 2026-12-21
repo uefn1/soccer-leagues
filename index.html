@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071d17">
 <meta name="description" content="無料でフル試合ライブを視聴できる公式サッカー配信先を国・リーグ別に一覧表示。">
-<meta name="site-version" content="2026-12-21-04">
+<meta name="site-version" content="2026-12-21-05">
 <title>Football Free Watch | 無料サッカー配信一覧</title>
-<link rel="stylesheet" href="./css/style.css?v=2026-12-21-04">
-<script src="./js/app.js?v=2026-12-21-04" defer></script>
+<link rel="stylesheet" href="./css/style.css?v=2026-12-21-05">
+<script src="./js/app.js?v=2026-12-21-05" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -33,15 +33,16 @@
         <p id="leagueSummary" class="muted" aria-live="polite">CSVデータを読み込んでいます...</p>
       </div>
     </div>
-    <label class="search-label" for="leagueSearch">国名・リーグ名・配信サービスで検索</label>
+    <label class="search-label" for="leagueSearch">国名・リーグ名・無料判定・配信サービスで検索</label>
     <input id="leagueSearch" class="search-input" type="search" placeholder="例：日本、Jリーグ、FIFA+" autocomplete="off">
+    <p class="status-legend muted">⚪︎：フル試合を全試合無料で視聴可能（地域制限ありを含む）　△：一部試合のみ無料　×：無料のフル試合配信なし（ハイライトのみは×）</p>
     <div class="table-shell">
       <table class="league-table">
         <thead>
-          <tr><th scope="col">国・地域</th><th scope="col">リーグ</th><th scope="col">配信サービス名</th><th scope="col">URL</th></tr>
+          <tr><th scope="col">国・地域</th><th scope="col">リーグ</th><th scope="col">無料配信</th><th scope="col">配信サービス名</th><th scope="col">URL</th></tr>
         </thead>
         <tbody id="leagueTableBody">
-          <tr><td colspan="4" class="table-message">CSVデータを読み込んでいます...</td></tr>
+          <tr><td colspan="5" class="table-message">CSVデータを読み込んでいます...</td></tr>
         </tbody>
       </table>
     </div>
