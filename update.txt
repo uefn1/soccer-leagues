@@ -1,7 +1,8 @@
-version=2026-12-21-20
+version=2026-12-21-21
 updated_at=2026-12-21 (JST)
 data_source=data/2026/leagues.csv
-csv_columns=country,league,無料配信,配信試合数,配信サービス名,URL
+csv_columns=country,league,無料配信,配信試合数,視聴可能地域,配信サービス名,URL
+viewing_region_rule=confirmed country/territory restrictions are recorded; unknown territories are marked 公式情報で未確認; × rows are blank
 match_count_rule=all-match free rows: 全試合; partial free rows: confirmed numeric count when known, otherwise 一部試合; × rows: blank
 free_status_rule=⚪︎: all matches free; △: selected matches free; ×: no confirmed free full-match stream (highlights-only also ×)
 free_status_checked_at=2026-12-21
