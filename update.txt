@@ -1,9 +1,9 @@
-version=2026-12-21-09
+version=2026-12-21-10
 updated_at=2026-12-21 (JST)
 data_source=data/2026/leagues.csv
 free_status_rule=⚪︎: all matches free; △: selected matches free; ×: no confirmed free full-match stream (highlights-only also ×)
 free_status_checked_at=2026-12-21
 season_label=2026/2027シーズン版
 season_archive_pattern=data/YYYY/leagues.csv
-research_scope=regional free-stream and free-to-air territories rechecked; selected-match services added where confirmed; remaining × entries are unconfirmed, not proof of paid-only rights
+research_scope=additional official checks: K League TV overseas free live streams; NZ National League free on DAZN FIFA+; Brazil Serie C 109 free YouTube matches in 2026; remaining × entries are unconfirmed, not proof of paid-only rights
 search_fallbacks=disabled
