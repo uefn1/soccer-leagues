@@ -9,6 +9,22 @@ country,league,無料配信,配信試合数,視聴可能地域,配信サービ�
 マレーシア,Malaysia Super League,×,,,,
 ベトナム,V.League 1,×,,,,
 香港,Hong Kong Premier League,△,一部試合,香港,on.cc / 香港本地免費電視（香港：ライブ配信・一部無料放送）,https://www.hkfa.com/news/latest-news/22571/detail
+ジョージア,Erovnuli Liga,△,一部試合,要確認（公式YouTubeの配信対象地域が未確認）,Erovnuli Liga公式YouTube（ライブ配信あり・対象試合/地域は要確認）,https://www.youtube.com/@ErovnuliLiga
+アルメニア,Armenian Premier League,×,,,,
+アゼルバイジャン,Azerbaijan Premier League,△,各節1試合,アゼルバイジャン,Idman TV（アゼルバイジャン：各節1試合無料）,https://idmantv.az/
+トルコ,TFF 1. Lig,×,,,,
+キプロス,Cypriot First Division,×,,,,
+サウジアラビア,Saudi First Division,⚪︎,全試合,中東・北アフリカの対象地域（Thmanyah）／Arabsat Badr 8受信地域,Thmanyah（中東・北アフリカの対象地域：全試合無料配信・SD画質／Arabsat Badr 8衛星放送）,https://thmanyah.com/
+UAE,UAE First Division League,⚪︎,全試合,DAZN提供対象地域（国別要確認）／UAE（Sharjah Sports）,DAZN（全試合無料・地域制限あり）・Sharjah Sports（UAE国内：一部試合無料放送）,https://www.dazn.com/
+カタール,Qatar Second Division,△,一部試合,カタール（オンラインは地域制限の可能性）,Al Kass（カタール：2026/27 Jetour League公式放送局・無料放送／オンライン視聴は地域制限の可能性）,https://shoof.alkass.net/
+カタール,Qatar Stars League,△,全試合,カタール（オンラインは地域制限の可能性）,Al Kass（全試合放送・無料ライブ配信／オンライン視聴は地域制限の可能性）,https://shoof.alkass.net/
+イラク,Iraqi Premier League,×,,,,
+ヨルダン,Jordan Pro League,×,,,,
+レバノン,Lebanese Premier League,×,,,,
+オマーン,Oman Professional League,×,,,,
+バングラデシュ,Bangladesh Premier League,×,,,,
+パキスタン,Pakistan Premier League,×,,,,
+スリランカ,Sri Lanka Super League,×,,,,
 オーストラリア,A-League Men,△,毎週土曜2試合（豪州）／全試合（YouTube対象国外）,豪州（無料2試合/週）／日本（SPOTV JAPAN：各節3試合）／豪州・NZ・指定放映権地域を除く各国（YouTube：全試合）,Network 10 / 10（豪州：毎週土曜2試合無料）・YouTube（対象国外：全試合）・SPOTV JAPAN（日本：各節3試合）・ESPN / SPOTV SEA / Fancode / Dubai Sports / Warner Bros. Discovery等（各地域）,https://aleagues.com.au/more/where-to-watch-aleagues-overseas/
 ニュージーランド,New Zealand National League,⚪︎,全試合,FIFA+配信対象国（国別の提供状況を要確認）,DAZN内FIFA+（全試合無料・FIFA ID必要）,https://www.dazn.com/fifaplus
 イングランド,National League,×,,,,
@@ -36,11 +52,6 @@ country,league,無料配信,配信試合数,視聴可能地域,配信サービ�
 アルバニア,Kategoria Superiore,×,,,,
 コソボ,Football Superleague of Kosovo,×,,,,
 北マケドニア,Macedonian First League,×,,,,
-ジョージア,Erovnuli Liga,△,一部試合,要確認（公式YouTubeの配信対象地域が未確認）,Erovnuli Liga公式YouTube（ライブ配信あり・対象試合/地域は要確認）,https://www.youtube.com/@ErovnuliLiga
-アルメニア,Armenian Premier League,×,,,,
-アゼルバイジャン,Azerbaijan Premier League,△,各節1試合,アゼルバイジャン,Idman TV（アゼルバイジャン：各節1試合無料）,https://idmantv.az/
-トルコ,TFF 1. Lig,×,,,,
-キプロス,Cypriot First Division,×,,,,
 アルジェリア,Algeria Ligue 2,×,,,,
 モロッコ,Botola 2,×,,,,
 チュニジア,Ligue 2 Tunisia,×,,,,
@@ -78,18 +89,7 @@ country,league,無料配信,配信試合数,視聴可能地域,配信サービ�
 アメリカ,USL Championship,⚪︎,全試合,カナダ・東半球（米国は対象外）,USL YouTube（カナダ・東半球：全試合無料）,https://www.youtube.com/@USL
 アメリカ,USL League One,△,一部試合,米国,CBS Sports Golazo Network（米国：一部試合無料）,https://www.cbssports.com/watch/cbs-sports-golazo-network/
 カナダ,Canadian Premier League,△,一部試合,カナダ,CBC / CBC Gem（カナダ：選択試合無料）・TSN / OneSoccer（有料）,https://www.cplsoccer.com/watch
-サウジアラビア,Saudi First Division,⚪︎,全試合,中東・北アフリカの対象地域（Thmanyah）／Arabsat Badr 8受信地域,Thmanyah（中東・北アフリカの対象地域：全試合無料配信・SD画質／Arabsat Badr 8衛星放送）,https://thmanyah.com/
-UAE,UAE First Division League,⚪︎,全試合,DAZN提供対象地域（国別要確認）／UAE（Sharjah Sports）,DAZN（全試合無料・地域制限あり）・Sharjah Sports（UAE国内：一部試合無料放送）,https://www.dazn.com/
-カタール,Qatar Second Division,△,一部試合,カタール（オンラインは地域制限の可能性）,Al Kass（カタール：2026/27 Jetour League公式放送局・無料放送／オンライン視聴は地域制限の可能性）,https://shoof.alkass.net/
-カタール,Qatar Stars League,△,全試合,カタール（オンラインは地域制限の可能性）,Al Kass（全試合放送・無料ライブ配信／オンライン視聴は地域制限の可能性）,https://shoof.alkass.net/
 イングランド,EFL Championship,△,年間10試合,英国,ITV1 / ITVX（英国：年間10試合を無料放送・配信）,https://www.itv.com/football
-イラク,Iraqi Premier League,×,,,,
-ヨルダン,Jordan Pro League,×,,,,
-レバノン,Lebanese Premier League,×,,,,
-オマーン,Oman Professional League,×,,,,
-バングラデシュ,Bangladesh Premier League,×,,,,
-パキスタン,Pakistan Premier League,×,,,,
-スリランカ,Sri Lanka Super League,×,,,,
 オーストラリア,National Premier Leagues NSW,⚪︎,全試合,オーストラリア（ニューサウスウェールズ州）,Football NSW YouTube（2026年：男女全試合無料ライブ）,https://www.youtube.com/@footballnsw
 オーストラリア,National Premier Leagues Northern NSW,⚪︎,全試合,オーストラリア（北部ニューサウスウェールズ州）,Northern NSW Football YouTube（2026年：全試合無料ライブ）,https://northernnswfootball.com.au/competitions/npl
 オーストラリア,National Premier Leagues South Australia,⚪︎,全試合,オーストラリア（南オーストラリア州）,FSA Leagues YouTube（男子NPL・女子NPL・State League One全試合無料ライブ）,https://www.youtube.com/@FSALeagues
