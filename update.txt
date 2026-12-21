@@ -1,9 +1,9 @@
-version=2026-12-21-11
+version=2026-12-21-12
 updated_at=2026-12-21 (JST)
 data_source=data/2026/leagues.csv
 free_status_rule=⚪︎: all matches free; △: selected matches free; ×: no confirmed free full-match stream (highlights-only also ×)
 free_status_checked_at=2026-12-21
 season_label=2026/2027シーズン版
 season_archive_pattern=data/YYYY/leagues.csv
-research_scope=additional official checks: NIFL BBC Sport NI 30 free matches in 2026/27; Ekstraklasa TVP Sport one free match per round; remaining × entries are unconfirmed, not proof of paid-only rights
+research_scope=additional checks: Indonesia BRI Super League selected Indosiar free-to-air matches confirmed in official fixtures; Scottish Championship BBC up to 30 free matches per season through 2028/29; Thai League 1 AIS PLAY package confirmed paid; remaining × entries are unconfirmed, not proof of paid-only rights
 search_fallbacks=disabled
