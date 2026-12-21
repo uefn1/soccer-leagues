@@ -11,7 +11,13 @@
 <body>
 <header><div class="eyebrow">Free Official Football Streams</div><h1>完全無料で観られる<br>サッカー配信</h1><p>無料でフル試合ライブを視聴できる公式配信先のみ掲載しています。国・リーグ別の無料ライブ試合が配信されるサービスから探せます。</p></header>
 <main class="wrap">
-<h2>完全無料の公式配信サービス</h2>
+<h2>世界のリーグ名から無料フルマッチを検索</h2>
+<p style="color:var(--muted)">リーグ名を検索・選択すると、そのリーグの無料フルマッチ配信を公式サイト中心に探せます。地域制限がある配信も検索対象に含みます。</p>
+<div class="card" style="margin-bottom:16px">
+<label for="leagueSearch">リーグ名・国名・地域名</label>
+<input id="leagueSearch" type="search" placeholder="例：Jリーグ、Iceland、Algeria 2nd Division" autocomplete="off" style="width:100%;padding:13px;margin:10px 0;background:#071d17;color:var(--text);border:1px solid var(--line);border-radius:9px;font:inherit">
+<div id="leagueResults" class="cards"></div></div>
+<div class="empty">リーグ名から「無料フルマッチ」「公式ライブ配信」「full match replay」を検索します。検索結果から公式配信元を選んでください。</div><h2>完全無料の公式配信サービス</h2>
 <div class="cards">
 <article class="card"><span class="tag">無料ライブ・フル試合あり</span><h3><a href="https://www.plus.fifa.com/" target="_blank" rel="noopener">FIFA+</a></h3><p>FIFA公式の無料配信サービス。各国リーグ・代表・大会の対象試合を無料ライブ配信。視聴できる試合は配信一覧から選べます。</p><a class="link" href="https://www.plus.fifa.com/" target="_blank" rel="noopener">無料ライブ配信を見る ↗</a></article>
 <article class="card"><span class="tag">無料ライブ対象あり</span><h3><a href="https://www.uefa.tv/" target="_blank" rel="noopener">UEFA.tv</a></h3><p>UEFA公式の無料動画サービス。女子・ユース・フットサルなどの対象試合をライブ配信。無料アカウントで視聴できます。</p><a class="link" href="https://www.uefa.tv/" target="_blank" rel="noopener">無料ライブ配信を見る ↗</a></article>
@@ -26,5 +32,20 @@
 <h2>無料フルマッチの公式配信一覧</h2>
 <div class="empty">各サービスのライブ欄・試合ページから視聴できます。配信権は大会やシーズンごとに変わるため、公式ページに掲載された試合のみを対象にしています。</div>
 </main>
+<script>
+const leagues=[
+["日本","Jリーグ"],["韓国","K League 1"],["韓国","K League 2"],["インド","Indian Super League"],["インド","I-League"],["インドネシア","Liga 1"],["タイ","Thai League 1"],["マレーシア","Malaysia Super League"],["ベトナム","V.League 1"],["香港","Hong Kong Premier League"],["オーストラリア","A-League Men"],["ニュージーランド","New Zealand National League"],
+["イングランド","National League"],["イングランド","National League North"],["イングランド","National League South"],["スコットランド","Scottish Championship"],["ウェールズ","Cymru Premier"],["アイルランド","League of Ireland Premier Division"],["北アイルランド","NIFL Premiership"],["アイスランド","Besta deild karla"],["フェロー諸島","Faroe Islands Premier League"],["フィンランド","Veikkausliiga"],["ノルウェー","Eliteserien"],["スウェーデン","Allsvenskan"],["デンマーク","Danish Superliga"],["ポーランド","Ekstraklasa"],["チェコ","Czech First League"],["スロバキア","Slovak Super Liga"],["ハンガリー","Nemzeti Bajnoksag"],["ルーマニア","Liga I"],["ブルガリア","First Professional League"],["セルビア","Serbian SuperLiga"],["クロアチア","HNL"],["スロベニア","Slovenian PrvaLiga"],["アルバニア","Kategoria Superiore"],["コソボ","Football Superleague of Kosovo"],["北マケドニア","Macedonian First League"],["ジョージア","Erovnuli Liga"],["アルメニア","Armenian Premier League"],["アゼルバイジャン","Azerbaijan Premier League"],["トルコ","TFF 1. Lig"],["キプロス","Cypriot First Division"],
+["アルジェリア","Algeria Ligue 2"],["モロッコ","Botola 2"],["チュニジア","Ligue 2 Tunisia"],["エジプト","Egyptian Second Division"],["ガーナ","Ghana Premier League"],["ナイジェリア","Nigeria Premier Football League"],["ケニア","Kenyan Premier League"],["ウガンダ","Uganda Premier League"],["タンザニア","Tanzanian Premier League"],["ザンビア","Zambia Super League"],["マラウイ","Malawi Super League"],["南アフリカ","Motsepe Foundation Championship"],["エチオピア","Ethiopian Premier League"],["ルワンダ","Rwanda Premier League"],["セネガル","Senegal Ligue 1"],["コートジボワール","Ligue 1 Cote d'Ivoire"],["カメルーン","Elite One Cameroon"],["アンゴラ","Girabola"],
+["ブラジル","Campeonato Brasileiro Serie B"],["ブラジル","Campeonato Brasileiro Serie C"],["アルゼンチン","Primera Nacional"],["ウルグアイ","Uruguayan Segunda Division"],["チリ","Primera B Chile"],["コロンビア","Categoria Primera B"],["ペルー","Liga 2 Peru"],["エクアドル","Serie B Ecuador"],["ボリビア","Bolivian Primera Division"],["パラグアイ","Division Intermedia"],["ベネズエラ","Liga FUTVE 2"],["コスタリカ","Costa Rica Liga de Ascenso"],["グアテマラ","Liga Nacional Guatemala"],["ホンジュラス","Liga Nacional Honduras"],["エルサルバドル","Primera Division El Salvador"],["メキシコ","Liga de Expansion MX"],["アメリカ","USL Championship"],["アメリカ","USL League One"],["カナダ","Canadian Premier League"],
+["サウジアラビア","Saudi First Division"],["UAE","UAE First Division League"],["カタール","Qatar Second Division"],["イラク","Iraqi Premier League"],["ヨルダン","Jordan Pro League"],["レバノン","Lebanese Premier League"],["オマーン","Oman Professional League"],["バングラデシュ","Bangladesh Premier League"],["パキスタン","Pakistan Premier League"],["スリランカ","Sri Lanka Super League"]];
+const input=document.getElementById("leagueSearch"),out=document.getElementById("leagueResults");
+function render(){const q=input.value.trim().toLowerCase();out.innerHTML="";if(!q)return;
+leagues.filter(x=>(x[0]+" "+x[1]).toLowerCase().includes(q)).slice(0,25).forEach(x=>{
+const box=document.createElement("article");box.className="card";const h=document.createElement("h3");h.textContent=x[0]+"｜"+x[1];box.appendChild(h);
+["無料フルマッチ 公式配信","free full match live stream official","full match replay free official"].forEach(term=>{const a=document.createElement("a");a.className="link";a.target="_blank";a.rel="noopener";a.textContent="検索："+term;a.href="https://www.google.com/search?q="+encodeURIComponent('"'+x[1]+'" '+term);box.appendChild(a)});
+const yt=document.createElement("a");yt.className="link";yt.target="_blank";yt.rel="noopener";yt.textContent="YouTubeでリーグ名検索";yt.href="https://www.youtube.com/results?search_query="+encodeURIComponent(x[1]+" full match official");box.appendChild(yt);out.appendChild(box)})}
+input.addEventListener("input",render);
+</script>
 <footer>Football Free Watch · 完全無料の公式配信先のみ掲載</footer>
 </body></html>
