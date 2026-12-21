@@ -1,4 +1,4 @@
-version=2026-12-21-32
+version=2026-12-21-33
 updated_at=2026-12-21 (JST)
 data_source=data/2026/{asia,europe,africa,north-central-america,south-america,oceania}.csv
 continent_file_rule=each league row is stored in exactly one continent CSV; app.js loads and combines all six files
@@ -21,3 +21,6 @@ ui_compact=compact-header-search-filters-cards-and-spacing
 ui_release=2026-12-21-31
 ui_csv_compact=denser-desktop-table-and-mobile-result-cards
 ui_release=2026-12-21-32
+
+research_additions_2026-12-21=OFC Pro League: official OFC guide lists FIFA+ free live coverage for all 72 inaugural 2026 matches in FIFA+ territories; NPL WA: Football West confirms every 2026 NPL WA competition match live and free on Streamer. Season-specific rights beyond the stated 2026 coverage are not assumed.
+ui_release=2026-12-21-33
