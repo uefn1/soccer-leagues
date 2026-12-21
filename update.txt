@@ -1,4 +1,4 @@
-version=2026-12-21-27
+version=2026-12-21-28
 updated_at=2026-12-21 (JST)
 data_source=data/2026/{asia,europe,africa,north-central-america,south-america,oceania}.csv
 continent_file_rule=each league row is stored in exactly one continent CSV; app.js loads and combines all six files
@@ -11,4 +11,4 @@ free_status_checked_at=2026-12-21
 season_label=2026/2027シーズン版
 season_archive_pattern=data/YYYY/leagues.csv
 research_scope=2026-12-21 Asia recheck: J.League International official 2026/27 rights notice confirms maximum four J1 matches per matchweek on YouTube outside Japan and sold-rights territories; Indian Football League official 2026/27 confirms all matches free on Unite8 Sports YouTube and all-match DD Sports telecast in India; ISL 2026/27 all 163 matches free on YouTube, international reach reported but geo restrictions not fully published; Malaysia Super League official Astro rights coverage is pay/subscription-based with no confirmed full-match free stream; Saudi Yelo League 2025/26-2030/31 rights include free satellite broadcasts via Thmanyah, so 2026/27 is marked ⚪︎ in MENA; Jordan Pro League downgraded to △ because all-match free availability could not be verified from current official YouTube listings; retain other regional classifications only where full-match free coverage is evidenced
-search_fallbacks=disabled
+ui_layout=desktop-table-and-mobile-cards\nui_release=2026-12-21-28\nsearch_fallbacks=disabled
