@@ -29,3 +29,39 @@ const box=document.createElement("article");box.className="card";const h=documen
 ["無料フルマッチ 公式配信","free full match live stream official","full match replay free official"].forEach(term=>{const a=document.createElement("a");a.className="link";a.target="_blank";a.rel="noopener";a.textContent="検索："+term;a.href="https://www.google.com/search?q="+encodeURIComponent('"'+x[1]+'" '+term);box.appendChild(a)});
 const yt=document.createElement("a");yt.className="link";yt.target="_blank";yt.rel="noopener";yt.textContent="YouTubeでリーグ名検索";yt.href="https://www.youtube.com/results?search_query="+encodeURIComponent(x[1]+" full match official");box.appendChild(yt);out.appendChild(box)})}
 input.addEventListener("input",render);
+
+
+// Site version marker. update.txt is checked without HTTP cache on every visit.
+const SITE_VERSION="2026-12-21-02";
+const versionStatus=document.getElementById("versionStatus");
+async function checkSiteVersion(){
+  try{
+    const response=await fetch("./update.txt?check="+Date.now(),{cache:"no-store"});
+    if(!response.ok)throw new Error("更新情報を取得できません");
+    const latest=(await response.text()).split(/\r?\n/)[0].trim();
+    if(versionStatus)versionStatus.textContent="サイト版: "+SITE_VERSION+" / 最新版: "+latest;
+    if(latest!==SITE_VERSION){
+      if(versionStatus)versionStatus.textContent="新しいサイト版があります。キャッシュを削除して更新してください。";
+      const refresh=document.getElementById("refreshLatest");
+      if(refresh)refresh.hidden=false;
+    }
+  }catch(error){
+    if(versionStatus)versionStatus.textContent="更新情報を確認できませんでした。";
+    console.warn(error);
+  }
+}
+async function clearSiteCacheAndReload(){
+  if("caches" in window){
+    try{for(const key of await caches.keys())await caches.delete(key)}catch(e){console.warn(e)}
+  }
+  if("serviceWorker" in navigator){
+    try{for(const registration of await navigator.serviceWorker.getRegistrations())await registration.unregister()}catch(e){console.warn(e)}
+  }
+  const url=new URL(location.href);
+  url.searchParams.set("forceReload",Date.now().toString());
+  location.replace(url.toString());
+}
+const versionStatusElement=document.getElementById("versionStatus");
+const refreshButton=document.getElementById("refreshLatest");
+if(refreshButton)refreshButton.addEventListener("click",clearSiteCacheAndReload);
+checkSiteVersion();
