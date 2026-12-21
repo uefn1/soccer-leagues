@@ -117,25 +117,8 @@ function renderLeagues() {
           ? item.service + " の公式サイトを開く"
           : item.league + " の配信URLを開く");
         urlCell.appendChild(link);
-      } else if (item.league) {
-        const googleLink = document.createElement("a");
-        googleLink.href = "https://www.google.com/search?q=" +
-          encodeURIComponent('"' + item.league + '" free full match official');
-        googleLink.target = "_blank";
-        googleLink.rel = "noopener noreferrer";
-        googleLink.textContent = "Google検索";
-        urlCell.appendChild(googleLink);
-
-        const youtubeLink = document.createElement("a");
-        youtubeLink.href = "https://www.youtube.com/results?search_query=" +
-          encodeURIComponent(item.league + " full match official");
-        youtubeLink.target = "_blank";
-        youtubeLink.rel = "noopener noreferrer";
-        youtubeLink.textContent = "YouTube検索";
-        youtubeLink.className = "table-search-link";
-        urlCell.appendChild(youtubeLink);
       } else {
-        urlCell.textContent = "—";
+        urlCell.textContent = "未登録";
       }
       row.appendChild(urlCell);
       fragment.appendChild(row);
@@ -145,12 +128,12 @@ function renderLeagues() {
 
   summary.textContent = query
     ? "全" + leagues.length + "件中 " + filtered.length + "件を表示"
-    : leagues.length + "件を表示中（data/leagues.csv）";
+    : leagues.length + "件を表示中（2026シーズン版）";
 }
 
 async function loadLeagues() {
   try {
-    const response = await fetch("./data/leagues.csv", { cache: "no-store" });
+    const response = await fetch("./data/2026/leagues.csv", { cache: "no-store" });
     if (!response.ok) throw new Error("HTTP " + response.status);
     leagues = parseCSV(await response.text());
     renderLeagues();
