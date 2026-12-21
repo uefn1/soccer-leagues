@@ -390,3 +390,54 @@ footer {
   .filter-field { min-width:0; }
   .filter-clear { width:100%; }
 }
+
+
+/* Compact layout refinement */
+.site-header { padding-top: 25px; padding-bottom: 18px; }
+.site-header::after { width: 112px; height: 112px; top: 12px; right: 38px; opacity: .55; }
+h1 { margin: 7px 0 5px; font-size: clamp(1.75rem, 3.8vw, 2.65rem); }
+.site-header p { margin-top: 6px; font-size: .84rem; }
+.wrap { margin-bottom: 30px; }
+.version-check { margin-bottom: 14px; padding: 8px 12px; }
+h2 { margin-top: 18px; margin-bottom: 6px; }
+.league-section { margin-bottom: 22px; }
+.search-label { margin: 10px 0 4px; font-size: .76rem; }
+.search-input { min-height: 41px; margin-bottom: 8px; padding: 8px 12px; font-size: .87rem; }
+.filter-controls { display: grid; grid-template-columns: minmax(170px, 1fr) minmax(170px, 1fr) auto; align-items: end; gap: 8px; margin-bottom: 8px; }
+.filter-field { min-width: 0; gap: 3px; }
+.filter-field label { font-size: .72rem; }
+.filter-select, .filter-clear { min-height: 38px; padding-top: 6px; padding-bottom: 6px; border-radius: 8px; font-size: .8rem; }
+.status-legend { margin-bottom: 8px; padding: 7px 10px; font-size: .72rem; line-height: 1.55; }
+.table-shell { max-height: 70vh; border-radius: 10px; }
+.league-table { font-size: .79rem; }
+.league-table th, .league-table td { padding: 8px 10px; }
+.league-mobile-list { gap: 8px; }
+footer { padding: 15px 12px; }
+@media (max-width: 700px) {
+  .site-header { padding: 22px 16px 14px; }
+  .site-header::after { width: 78px; height: 78px; top: 12px; right: 16px; }
+  .eyebrow { font-size: .62rem; }
+  h1 { margin: 6px 0 4px; font-size: 1.8rem; }
+  .site-header p { max-width: 100%; margin-top: 5px; font-size: .78rem; line-height: 1.5; }
+  .wrap { padding: 0 12px; margin-bottom: 22px; }
+  .version-check { flex-direction: row; align-items: center; gap: 8px; margin-bottom: 10px; padding: 7px 10px; }
+  .version-check strong { font-size: .78rem; }
+  .version-check p { font-size: .7rem; }
+  .version-check button { width: auto; min-height: 34px; padding: 5px 9px; font-size: .72rem; }
+  h2 { margin-top: 14px; font-size: 1.08rem; }
+  .section-heading p { font-size: .72rem; }
+  .search-label { margin-top: 8px; font-size: .7rem; }
+  .search-input { min-height: 39px; margin-bottom: 7px; font-size: .82rem; }
+  .filter-controls { grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 7px; }
+  .filter-field label { font-size: .68rem; }
+  .filter-select { min-height: 36px; padding: 5px 25px 5px 8px; font-size: .75rem; }
+  .filter-clear { grid-column: 1 / -1; width: 100%; min-height: 32px; padding: 4px 8px; font-size: .72rem; }
+  .status-legend { padding: 6px 8px; font-size: .67rem; line-height: 1.5; }
+  .league-mobile-card { padding: 11px 12px; border-radius: 10px; }
+  .mobile-card-top { margin-bottom: 4px; }
+  .mobile-league-name { margin-bottom: 8px; font-size: .96rem; }
+  .mobile-detail { grid-template-columns: 78px minmax(0,1fr); gap: 7px; padding: 6px 0; }
+  .mobile-detail dt { font-size: .68rem; }
+  .mobile-detail dd { font-size: .74rem; }
+  .mobile-watch-link { min-height: 37px; margin-top: 8px; padding: 6px 9px; font-size: .76rem; }
+}
