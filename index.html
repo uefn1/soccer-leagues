@@ -1,79 +1,51 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#071d17">
-<meta name="description" content="世界のサッカーリーグを国別に検索。合法・無料で視聴できる公式配信サービスと確認リンクを掲載。">
-<title>Football Free Watch Guide | 国別サッカー配信ガイド</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071d17">
+<meta name="description" content="サッカーのリーグ別・国別に、完全無料のフル試合ライブ配信を探す公式配信データベース。無料条件と直接URLを掲載。">
+<title>Football Free Watch Database | 無料ライブ配信DB</title>
 <style>
-:root{color-scheme:dark;--bg:#071d17;--panel:#102a22;--line:#28483a;--text:#f2f7f2;--muted:#a8c0b2;--green:#8ef0b0;--gold:#f3d58a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#153d2b 0,#071d17 55%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
-a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}header{padding:58px 20px 34px;text-align:center;max-width:1000px;margin:auto}
-.eyebrow{letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:700;font-size:.8rem}
-h1{font-size:clamp(2rem,6vw,4rem);line-height:1.12;margin:14px 0}header p{color:var(--muted);max-width:720px;margin:16px auto}
-.wrap{max-width:1100px;padding:0 20px;margin:0 auto 56px}
-.notice{border:1px solid #6a5730;background:#2c2819;color:#f6e8bd;padding:16px 18px;border-radius:14px;margin-bottom:26px;font-size:.92rem}
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 28px}
-input,select{width:100%;padding:14px 15px;border:1px solid var(--line);border-radius:12px;background:#0c241b;color:var(--text);font:inherit}
-h2{font-size:1.55rem;margin:32px 0 16px}
-.platforms{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.card{background:linear-gradient(145deg,#153629,#0d251c);border:1px solid var(--line);border-radius:16px;padding:20px}
-.card h3{margin:0 0 8px;font-size:1.15rem}.card p{color:var(--muted);margin:8px 0 14px;font-size:.94rem}
-.tag{display:inline-block;border:1px solid #477957;color:var(--green);border-radius:99px;padding:3px 9px;font-size:.75rem;margin-bottom:8px}
-.country{margin:18px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0b231a}
-.country-head{padding:15px 18px;background:#143326;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.country-head h3{margin:0;font-size:1.15rem}.league-list{padding:0 18px}
-.league{display:grid;grid-template-columns:minmax(160px,1fr) minmax(200px,1.4fr);gap:14px;padding:16px 0;border-bottom:1px solid #203c2f}
-.league:last-child{border:0}.league strong{display:block}.league small{color:var(--muted)}
-.links{display:flex;flex-wrap:wrap;gap:10px;align-content:start}.links a{font-size:.86rem;border:1px solid #355e45;border-radius:8px;padding:6px 10px}
-footer{border-top:1px solid var(--line);padding:26px 20px;text-align:center;color:var(--muted);font-size:.85rem}
-.empty{text-align:center;color:var(--muted);padding:25px}
-@media(max-width:650px){.filters{grid-template-columns:1fr}.league{grid-template-columns:1fr;gap:8px}.country-head{align-items:flex-start;flex-direction:column}}
-</style>
-</head>
+:root{color-scheme:dark;--bg:#071d17;--panel:#102a22;--line:#28483a;--text:#f2f7f2;--muted:#a8c0b2;--green:#8ef0b0;--gold:#f3d58a;--red:#ffb3a7}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#153d2b 0,#071d17 55%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}header{padding:52px 20px 28px;text-align:center;max-width:1050px;margin:auto}.eyebrow{letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:700;font-size:.8rem}h1{font-size:clamp(2rem,6vw,4rem);line-height:1.12;margin:14px 0}header p{color:var(--muted);max-width:760px;margin:16px auto}.wrap{max-width:1180px;padding:0 20px;margin:0 auto 56px}.notice{border:1px solid #6a5730;background:#2c2819;color:#f6e8bd;padding:16px 18px;border-radius:14px;margin-bottom:22px;font-size:.92rem}.filters{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:22px 0}input,select{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:12px;background:#0c241b;color:var(--text);font:inherit}h2{font-size:1.5rem;margin:30px 0 14px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.card{background:linear-gradient(145deg,#153629,#0d251c);border:1px solid var(--line);border-radius:16px;padding:20px}.card h3{margin:0 0 8px;font-size:1.1rem}.card p{color:var(--muted);font-size:.92rem;margin:8px 0}.tag{display:inline-block;border:1px solid #477957;color:var(--green);border-radius:99px;padding:3px 9px;font-size:.75rem;margin-bottom:8px}.tag.limited{border-color:#8b713b;color:var(--gold)}.tag.no{border-color:#814d47;color:var(--red)}.country{margin:16px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0b231a}.country-head{padding:15px 18px;background:#143326;display:flex;justify-content:space-between;align-items:center;gap:12px}.country-head h3{margin:0;font-size:1.15rem}.league-list{padding:0 18px}.league{display:grid;grid-template-columns:minmax(170px,1fr) minmax(250px,1.8fr);gap:14px;padding:16px 0;border-bottom:1px solid #203c2f}.league:last-child{border:0}.league strong{display:block}.muted{color:var(--muted);font-size:.9rem}.links{display:flex;flex-wrap:wrap;gap:8px;align-content:start}.links a{font-size:.85rem;border:1px solid #355e45;border-radius:8px;padding:6px 10px}.status{font-weight:700;font-size:.82rem;margin:5px 0}.status.limited{color:var(--gold)}.status.no{color:var(--red)}.status.yes{color:var(--green)}.empty{text-align:center;color:var(--muted);padding:25px}footer{border-top:1px solid var(--line);padding:26px 20px;text-align:center;color:var(--muted);font-size:.85rem}@media(max-width:700px){.filters{grid-template-columns:1fr}.league{grid-template-columns:1fr;gap:8px}.country-head{align-items:flex-start;flex-direction:column}}
+</style></head>
 <body>
-<header>
-<div class="eyebrow">The Global Football Guide</div>
-<h1>世界のサッカーを<br>無料で観るためのガイド</h1>
-<p>リーグを国別に探して、公式の配信先・無料コンテンツ・放送権情報をチェック。安心して視聴できるリンクをまとめています。</p>
-</header>
+<header><div class="eyebrow">Official & Legal Football Streams</div><h1>無料フル試合ライブ配信<br>リーグ別データベース</h1><p>国・リーグから探し、公式配信サービス、無料条件、ライブ配信の確認先へ直接アクセス。無料の「フル試合ライブ」とハイライト・有料配信を区別します。</p></header>
 <main class="wrap">
-<div class="notice"><strong>重要：</strong>リーグ戦の全試合が常に無料で見られるわけではありません。配信権は国・試合・シーズンごとに変わります。「無料配信候補」は無料で視聴できる公式サービスや確認先を示し、試合ごとの無料ライブ配信を保証するものではありません。視聴前に公式番組表で料金・地域制限・ライブかハイライトかを確認してください。</div>
-<h2>無料でチェックできる公式サービス</h2>
-<div class="platforms">
-<article class="card"><span class="tag">無料・一部ライブ</span><h3><a href="https://www.plus.fifa.com/" target="_blank" rel="noopener">FIFA+</a></h3><p>各国リーグや大会の選択されたライブ試合、アーカイブ、ハイライトなど。国・大会によって配信対象が異なります。</p><a href="https://www.plus.fifa.com/" target="_blank" rel="noopener">配信一覧を確認 ↗</a></article>
-<article class="card"><span class="tag">無料登録・一部ライブ</span><h3><a href="https://www.uefa.tv/" target="_blank" rel="noopener">UEFA.tv</a></h3><p>ユース、女子、フットサル等の一部ライブ配信と、UEFA大会のハイライト・アーカイブ。主要大会の全試合ライブ配信ではありません。</p><a href="https://www.uefa.tv/" target="_blank" rel="noopener">動画・ライブ一覧 ↗</a></article>
-<article class="card"><span class="tag">国別の放送権確認</span><h3><a href="https://www.uefa.com/match-calendar/" target="_blank" rel="noopener">UEFA公式 放送局ガイド</a></h3><p>UEFA主催大会について、地域ごとの公式放送パートナーを確認。無料かどうかは放送局・試合別に確認してください。</p><a href="https://www.uefa.com/match-calendar/" target="_blank" rel="noopener">公式放送情報 ↗</a></article>
+<div class="notice"><strong>視聴条件について：</strong>放映権は国・試合・シーズン単位で変わります。ここでは「常時全試合無料」と誤認させないよう、<b>無料ライブ確認先／一部試合限定／無料フルライブ未確認</b>を明記しています。無料サービスでも登録、広告、地域制限がある場合があります。試合の無料フルライブは、配信ページに「LIVE」と表示され、試合全編が対象と確認できたものだけを確定扱いにします。非公式ミラー・違法配信リンクは掲載しません。</div>
+<h2>無料の公式ライブ配信サービス</h2>
+<div class="cards">
+<article class="card"><span class="tag limited">一部大会・試合を無料ライブ</span><h3><a href="https://www.plus.fifa.com/" target="_blank" rel="noopener">FIFA+ / DAZN内 FIFA+</a></h3><p>FIFA公式の無料サービス。加盟協会のリーグ・代表・大会など多数のライブイベントを掲載。ただし配信カード・国・試合形式は個別確認が必要で、特定の有名リーグ全試合を無料で見られるサービスではありません。</p><p><b>条件：</b>無料登録が必要な場合あり。地域・権利制限あり。</p><div class="links"><a href="https://www.plus.fifa.com/" target="_blank" rel="noopener">FIFA+ ライブ一覧 ↗</a><a href="https://www.dazn.com/fifaplus" target="_blank" rel="noopener">DAZN FIFA+ ↗</a></div></article>
+<article class="card"><span class="tag limited">女子・ユース・フットサル等</span><h3><a href="https://www.uefa.tv/" target="_blank" rel="noopener">UEFA.tv</a></h3><p>UEFA公式。ユース・女子・フットサルの一部ライブ、各種ハイライト・リプレイ・アーカイブ。CL・EL・EUROなど主要大会のライブ全試合は通常対象外。</p><p><b>条件：</b>MyUEFA無料登録。試合・地域により制限。</p><div class="links"><a href="https://www.uefa.tv/" target="_blank" rel="noopener">ライブ・動画一覧 ↗</a><a href="https://www.uefa.com/match-calendar/" target="_blank" rel="noopener">国別放送局確認 ↗</a></div></article>
+<article class="card"><span class="tag limited">日本・対象試合のみ</span><h3><a href="https://abema.tv/lp/soccer-leaguelist" target="_blank" rel="noopener">ABEMA サッカー</a></h3><p>Jリーグや代表戦、海外リーグの注目カードなど無料対象試合を配信することがあります。ABEMA de DAZN等の有料枠と無料枠は別。掲載ページ・当日の番組表で無料表示を確認。</p><p><b>条件：</b>無料対象試合は登録なしで視聴可能な場合あり。試合ごとに確認。</p><div class="links"><a href="https://abema.tv/lp/soccer-leaguelist" target="_blank" rel="noopener">リーグ別配信案内 ↗</a><a href="https://abema.tv/" target="_blank" rel="noopener">ABEMA番組表 ↗</a></div></article>
 </div>
-<h2>国別リーグ一覧</h2>
-<div class="filters"><input id="search" type="search" placeholder="国・リーグ名で検索（例：日本、Premier League）" aria-label="検索"><select id="countryFilter" aria-label="国で絞り込み"><option value="">すべての国</option></select></div>
-<div id="leagueDirectory"></div>
-<p class="empty" id="empty" hidden>該当するリーグがありません。</p>
-</main>
-<footer>Football Free Watch Guide · 公式・合法な視聴先を確認するための情報サイト<br>掲載情報は変更される場合があります。各サービスの利用規約・地域制限に従ってください。</footer>
+<h2>リーグ・大会別の無料配信調査</h2>
+<div class="filters"><input id="search" type="search" placeholder="リーグ・国・サービス名で検索"><select id="countryFilter"><option value="">すべての国・地域</option></select><select id="statusFilter"><option value="">すべての配信状況</option><option value="limited">一部無料ライブ・条件付き</option><option value="no">無料フルライブ未確認</option><option value="yes">無料フルライブ確認済み</option></select></div>
+<div id="directory"></div><p class="empty" id="empty" hidden>該当するリーグがありません。</p>
+<h2>調査基準・更新について</h2><div class="card"><p><b>「完全無料フル試合ライブ」判定：</b>公式サービスの試合ページで、料金不要・ライブ配信・フルマッチ（前半から試合終了まで）の3点が同時に確認できた場合のみ確定。無料ハイライト、試合後フルリプレイ、無料トライアル、広告付き一部配信は別区分です。</p><p><b>注意：</b>配信スケジュールは随時変更されるため、リンク先の当日番組表が最終確認先です。ページ掲載情報は確認用で、特定試合の視聴保証ではありません。</p></div>
+</main><footer>Football Free Watch Database · 公式・合法な視聴先のみ掲載<br>配信権・料金・地域制限は変更される場合があります。</footer>
 <script>
-const leagues=[
-{country:"イングランド",name:"Premier League（プレミアリーグ）",url:"https://www.premierleague.com/",watch:"https://www.plus.fifa.com/",note:"FIFA+で無料配信対象の試合がある場合に確認。全試合無料ではありません。"},
-{country:"イングランド",name:"EFL Championship（チャンピオンシップ）",url:"https://www.efl.com/",watch:"https://www.efl.com/how-to-watch/broadcast-partners/",note:"公式の国別放送パートナー一覧。無料放送の有無は地域・試合別。"},
-{country:"スペイン",name:"LaLiga（ラ・リーガ）",url:"https://www.laliga.com/",watch:"https://www.plus.fifa.com/",note:"FIFA+の配信対象と公式放送局を確認。無料ライブは試合・地域限定。"},
-{country:"ドイツ",name:"Bundesliga（ブンデスリーガ）",url:"https://www.bundesliga.com/",watch:"https://www.plus.fifa.com/",note:"FIFA+やリーグ公式動画の無料配信対象を確認。"},
-{country:"イタリア",name:"Serie A（セリエA）",url:"https://www.legaseriea.it/",watch:"https://www.plus.fifa.com/",note:"公式配信情報とFIFA+の対象試合を確認。"},
-{country:"フランス",name:"Ligue 1（リーグ・アン）",url:"https://www.ligue1.com/",watch:"https://www.plus.fifa.com/",note:"FIFA+の無料対象・公式放送局を試合別に確認。"},
-{country:"日本",name:"J1 League（J1リーグ）",url:"https://www.jleague.jp/",watch:"https://www.youtube.com/@JLEAGUE",note:"公式YouTubeは主にハイライト・動画。無料ライブは公式日程・放送案内で確認。"},
-{country:"日本",name:"J2 League（J2リーグ）",url:"https://www.jleague.jp/",watch:"https://www.youtube.com/@JLEAGUE",note:"公式動画・ハイライトを確認。全試合無料ライブではありません。"},
-{country:"アメリカ・カナダ",name:"MLS（メジャーリーグサッカー）",url:"https://www.mlssoccer.com/",watch:"https://www.plus.fifa.com/",note:"無料配信対象の有無は大会・地域別に確認。"},
-{country:"ブラジル",name:"Campeonato Brasileiro Série A（ブラジル全国選手権）",url:"https://www.cbf.com.br/",watch:"https://www.plus.fifa.com/",note:"FIFA+などの公式配信対象を確認。国・試合により異なります。"},
-{country:"アルゼンチン",name:"Liga Profesional（アルゼンチン1部）",url:"https://www.ligaprofesional.ar/",watch:"https://www.plus.fifa.com/",note:"FIFA+の配信対象と地域の公式放送局を確認。"},
-{country:"サウジアラビア",name:"Saudi Pro League（サウジ・プロリーグ）",url:"https://www.spl.com.sa/",watch:"https://www.plus.fifa.com/",note:"無料配信は地域・試合別。公式放送案内を確認。"},
-{country:"欧州・各国",name:"UEFA Champions League（チャンピオンズリーグ）",url:"https://www.uefa.com/uefachampionsleague/",watch:"https://www.uefa.com/match-calendar/",note:"UEFA.tvは主にハイライト等。ライブ放送局は国別公式ガイドで確認。"},
-{country:"欧州・各国",name:"UEFA Europa League（ヨーロッパリーグ）",url:"https://www.uefa.com/uefaeuropaleague/",watch:"https://www.uefa.com/match-calendar/",note:"公式放送局を国別に確認。UEFA.tvで全試合ライブは視聴できません。"},
-{country:"世界・代表",name:"FIFA大会・各国代表",url:"https://www.fifa.com/",watch:"https://www.plus.fifa.com/",note:"FIFA+は選択された試合の無料ライブ・アーカイブを提供。大会ごとに確認。"}
+const records=[
+{country:"日本",league:"Jリーグ（J1/J2/J3）",status:"limited",service:"ABEMA / DAZN Freemium / 地上波・BS",condition:"ABEMA・DAZNで節ごとに無料対象試合が出る場合あり。全試合無料ではない。テレビ中継は放送地域・受信環境による。",url:"https://abema.tv/lp/soccer-leaguelist",official:"https://www.jleague.jp/",detail:"無料フルライブは対象試合ごとに番組表で確認。"},
+{country:"日本",league:"WEリーグ（女子）",status:"limited",service:"公式配信・放送局 / FIFA+",condition:"無料ライブの実施・対象は節や大会による。公式試合情報で確認。",url:"https://weleague.jp/",official:"https://www.plus.fifa.com/",detail:"常時全試合無料の確約なし。"},
+{country:"日本",league:"日本代表・各種代表戦",status:"limited",service:"ABEMA / NHK・民放 / FIFA+",condition:"大会・試合によって無料独占配信や地上波放送あり。毎試合固定ではない。",url:"https://abema.tv/",official:"https://www.jfa.jp/",detail:"当該試合の公式放送告知で確認。"},
+{country:"イングランド",league:"Premier League",status:"no",service:"国別公式放送パートナー / FIFA+（配信対象がある場合）",condition:"日本を含む多くの地域で全試合無料ライブは確認できない。FIFA+の掲載対象や無料放送の特別試合は個別確認。",url:"https://www.premierleague.com/",official:"https://www.plus.fifa.com/",detail:"無料フルライブの恒常的な公式サービスは未確認。"},
+{country:"イングランド",league:"EFL Championship / League One / League Two",status:"limited",service:"EFL公式放送パートナー / FIFA+",condition:"一部試合の地域限定配信やFIFA+対象試合があり得る。国別放送権と無料条件を確認。",url:"https://www.efl.com/how-to-watch/broadcast-partners/",official:"https://www.efl.com/",detail:"リーグ・試合単位で配信条件が異なる。"},
+{country:"スペイン",league:"LaLiga",status:"no",service:"国別公式放送パートナー / FIFA+（対象試合）",condition:"全試合無料ライブは未確認。FIFA+の配信対象と国別権利を照合。",url:"https://www.laliga.com/",official:"https://www.plus.fifa.com/",detail:"無料ハイライトとライブを混同しないこと。"},
+{country:"ドイツ",league:"Bundesliga / 2. Bundesliga",status:"limited",service:"国別放送局 / FIFA+（対象試合）",condition:"FIFA+等で配信対象がある可能性。リーグ全試合の無料ライブではない。",url:"https://www.bundesliga.com/",official:"https://www.plus.fifa.com/",detail:"公式番組表でライブ・料金・地域を確認。"},
+{country:"イタリア",league:"Serie A",status:"no",service:"国別公式放送パートナー / FIFA+（対象試合）",condition:"全試合無料ライブは未確認。無料配信対象があれば試合別に確認。",url:"https://www.legaseriea.it/",official:"https://www.plus.fifa.com/",detail:"無料のハイライトはライブ配信とは別。"},
+{country:"フランス",league:"Ligue 1",status:"limited",service:"国別公式放送パートナー / FIFA+（対象試合）",condition:"FIFA+に掲載される対象試合や無料放送がある場合のみ。全試合無料ではない。",url:"https://www.ligue1.com/",official:"https://www.plus.fifa.com/",detail:"無料ライブの可否は試合・国ごとに確認。"},
+{country:"アメリカ・カナダ",league:"MLS",status:"limited",service:"MLS公式 / FIFA+（対象試合）",condition:"地域・試合によって無料枠や無料配信がある場合。全試合無料ライブとは限らない。",url:"https://www.mlssoccer.com/",official:"https://www.plus.fifa.com/",detail:"公式の視聴案内・当日配信を確認。"},
+{country:"ブラジル",league:"Campeonato Brasileiro Série A",status:"limited",service:"FIFA+ / 現地公式放送局",condition:"FIFA+や現地放送局の配信対象を確認。全試合の無料ライブは保証されない。",url:"https://www.cbf.com.br/",official:"https://www.plus.fifa.com/",detail:"国・大会・試合により無料条件が異なる。"},
+{country:"アルゼンチン",league:"Liga Profesional",status:"limited",service:"FIFA+ / 現地公式放送局",condition:"FIFA+に掲載された試合等は無料視聴候補。試合ページでライブ・フルマッチを確認。",url:"https://www.ligaprofesional.ar/",official:"https://www.plus.fifa.com/",detail:"配信予定のない試合は無料視聴不可の場合あり。"},
+{country:"サウジアラビア",league:"Saudi Pro League",status:"no",service:"公式放送パートナー / FIFA+（対象試合）",condition:"リーグ全試合の無料フルライブは未確認。公式配信告知で確認。",url:"https://www.spl.com.sa/",official:"https://www.plus.fifa.com/",detail:"無料ライブと公式ハイライトを区別。"},
+{country:"欧州・各国",league:"UEFA Champions League",status:"no",service:"国別公式放送パートナー / UEFA.tv",condition:"UEFA.tvで主要大会の全試合ライブは通常配信されない。ハイライト・アーカイブは無料。",url:"https://www.uefa.com/uefachampionsleague/",official:"https://www.uefa.com/match-calendar/",detail:"国別放送局をUEFA公式ガイドで確認。"},
+{country:"欧州・各国",league:"UEFA Europa / Conference League",status:"no",service:"国別公式放送パートナー / UEFA.tv",condition:"UEFA.tvは主にハイライト等。ライブは国別放送権に従う。",url:"https://www.uefa.com/",official:"https://www.uefa.com/match-calendar/",detail:"全試合無料ライブは未確認。"},
+{country:"世界・代表",league:"FIFA大会・代表・各国リーグ（FIFA+掲載分）",status:"limited",service:"FIFA+ / DAZN FIFA+",condition:"FIFA+は多数の加盟協会・大会の無料ライブを配信。掲載される個別試合のライブ全編・地域利用可否を確認。",url:"https://www.plus.fifa.com/",official:"https://www.fifa.com/",detail:"「掲載あり」だけではフル試合ライブを保証しないため個別ページで確認。"},
+{country:"欧州・各国",league:"UEFA女子・ユース・フットサル大会",status:"limited",service:"UEFA.tv",condition:"一部ライブを無料登録で視聴可能。地域制限のある試合もある。",url:"https://www.uefa.tv/",official:"https://www.uefa.com/",detail:"MyUEFA無料登録。主要大会とは配信範囲が異なる。"}
 ];
-const directory=document.getElementById("leagueDirectory"),search=document.getElementById("search"),filter=document.getElementById("countryFilter"),empty=document.getElementById("empty");
-[...new Set(leagues.map(x=>x.country))].sort((a,b)=>a.localeCompare(b,"ja")).forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;filter.append(o)});
-function render(){const q=search.value.trim().toLowerCase(),c=filter.value;const matches=leagues.filter(x=>(!c||x.country===c)&&(!q||(x.country+" "+x.name+" "+x.note).toLowerCase().includes(q)));const groups={};matches.forEach(x=>(groups[x.country]??=[]).push(x));directory.innerHTML="";Object.entries(groups).forEach(([country,items])=>{const section=document.createElement("section");section.className="country";const head=document.createElement("div");head.className="country-head";const title=document.createElement("h3");title.textContent=country;const count=document.createElement("small");count.textContent=items.length+" leagues / competitions";head.append(title,count);section.append(head);const list=document.createElement("div");list.className="league-list";items.forEach(x=>{const row=document.createElement("article");row.className="league";const info=document.createElement("div"),name=document.createElement("strong"),official=document.createElement("a"),note=document.createElement("small");name.textContent=x.name;official.href=x.url;official.target="_blank";official.rel="noopener";official.textContent="リーグ公式サイト ↗";note.textContent=x.note;info.append(name,official,document.createElement("br"),note);const links=document.createElement("div");links.className="links";const watch=document.createElement("a");watch.href=x.watch;watch.target="_blank";watch.rel="noopener";watch.textContent="無料配信・放送情報を確認 ↗";links.append(watch);row.append(info,links);list.append(row)});section.append(list);directory.append(section)});empty.hidden=matches.length>0}
-search.addEventListener("input",render);filter.addEventListener("change",render);render();
-</script>
-</body>
-</html>
+const dir=document.getElementById("directory"),q=document.getElementById("search"),cf=document.getElementById("countryFilter"),sf=document.getElementById("statusFilter"),empty=document.getElementById("empty");
+[...new Set(records.map(r=>r.country))].sort((a,b)=>a.localeCompare(b,"ja")).forEach(c=>{let o=document.createElement("option");o.value=c;o.textContent=c;cf.append(o)});
+const labels={limited:"一部無料ライブ・条件付き",no:"無料フルライブ未確認",yes:"無料フルライブ確認済み"};
+function render(){let list=records.filter(r=>(!cf.value||r.country===cf.value)&&(!sf.value||r.status===sf.value)&&(!q.value||Object.values(r).join(" ").toLowerCase().includes(q.value.toLowerCase())));let groups={};list.forEach(r=>(groups[r.country]??=[]).push(r));dir.innerHTML="";Object.entries(groups).forEach(([c,items])=>{let sec=document.createElement("section");sec.className="country";let h=document.createElement("div");h.className="country-head";let t=document.createElement("h3");t.textContent=c;let n=document.createElement("small");n.textContent=items.length+" league / competition";h.append(t,n);sec.append(h);let ls=document.createElement("div");ls.className="league-list";items.forEach(r=>{let a=document.createElement("article");a.className="league";let left=document.createElement("div"),name=document.createElement("strong"),status=document.createElement("div"),service=document.createElement("small");name.textContent=r.league;status.className="status "+r.status;status.textContent=labels[r.status];service.className="muted";service.textContent="配信候補："+r.service;left.append(name,status,service);let right=document.createElement("div"),condition=document.createElement("p"),detail=document.createElement("small"),links=document.createElement("div");condition.textContent="無料条件："+r.condition;detail.className="muted";detail.textContent=r.detail;links.className="links";let u=document.createElement("a");u.href=r.url;u.target="_blank";u.rel="noopener";u.textContent="配信・放送情報 ↗";let o=document.createElement("a");o.href=r.official;o.target="_blank";o.rel="noopener";o.textContent="公式サイト・サービス ↗";links.append(u,o);right.append(condition,detail,links);a.append(left,right);ls.append(a)});sec.append(ls);dir.append(sec)});empty.hidden=list.length>0}
+q.addEventListener("input",render);cf.addEventListener("change",render);sf.addEventListener("change",render);render();
+</script></body></html>
