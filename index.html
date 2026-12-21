@@ -1,35 +1,91 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071d17">
-<meta name="description" content="無料でフル試合ライブを視聴できる公式サッカー配信先だけを掲載。">
-<title>Football Free Watch | 完全無料サッカー配信</title>
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><link rel="stylesheet" href="./css/style.css"></head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071d17">
+<meta name="description" content="無料でフル試合ライブを視聴できる公式サッカー配信先を国・リーグ別に一覧表示。">
+<meta name="site-version" content="2026-12-21-04">
+<title>Football Free Watch | 無料サッカー配信一覧</title>
+<link rel="stylesheet" href="./css/style.css?v=2026-12-21-04">
+<script src="./js/app.js?v=2026-12-21-04" defer></script>
+</head>
 <body>
-<header><div class="eyebrow">Free Official Football Streams</div><h1>完全無料で観られる<br>サッカー配信</h1><p>無料でフル試合ライブを視聴できる公式配信先のみ掲載しています。国・リーグ別の無料ライブ試合が配信されるサービスから探せます。</p></header>
+<header class="site-header">
+  <div class="eyebrow">Free Official Football Streams</div>
+  <h1>無料サッカー配信一覧</h1>
+  <p>国・リーグ別に公式配信サービスを確認できます。配信先が未登録のリーグは、公式の無料フルマッチ配信を検索できます。</p>
+</header>
+
 <main class="wrap">
-<section class="card version-check" aria-live="polite"><strong>サイト更新確認</strong><p id="versionStatus">最新バージョンを確認中...</p><button id="refreshLatest" type="button" hidden>キャッシュを削除して最新版を再読み込み</button></section>
-<h2>世界のリーグ名から無料フルマッチを検索</h2>
-<p style="color:var(--muted)">リーグ名を検索・選択すると、そのリーグの無料フルマッチ配信を公式サイト中心に探せます。地域制限がある配信も検索対象に含みます。</p>
-<div class="card" style="margin-bottom:16px">
-<label for="leagueSearch">リーグ名・国名・地域名</label>
-<input id="leagueSearch" type="search" placeholder="例：Jリーグ、Iceland、Algeria 2nd Division" autocomplete="off" style="width:100%;padding:13px;margin:10px 0;background:#071d17;color:var(--text);border:1px solid var(--line);border-radius:9px;font:inherit">
-<div id="leagueResults" class="cards"></div></div>
-<div class="empty">リーグ名から「無料フルマッチ」「公式ライブ配信」「full match replay」を検索します。検索結果から公式配信元を選んでください。</div><h2>完全無料の公式配信サービス</h2>
-<div class="cards">
-<article class="card"><span class="tag">無料ライブ・フル試合あり</span><h3><a href="https://www.plus.fifa.com/" target="_blank" rel="noopener">FIFA+</a></h3><p>FIFA公式の無料配信サービス。各国リーグ・代表・大会の対象試合を無料ライブ配信。視聴できる試合は配信一覧から選べます。</p><a class="link" href="https://www.plus.fifa.com/" target="_blank" rel="noopener">無料ライブ配信を見る ↗</a></article>
-<article class="card"><span class="tag">無料ライブ対象あり</span><h3><a href="https://www.uefa.tv/" target="_blank" rel="noopener">UEFA.tv</a></h3><p>UEFA公式の無料動画サービス。女子・ユース・フットサルなどの対象試合をライブ配信。無料アカウントで視聴できます。</p><a class="link" href="https://www.uefa.tv/" target="_blank" rel="noopener">無料ライブ配信を見る ↗</a></article>
-<article class="card"><span class="tag">無料対象試合</span><h3><a href="https://abema.tv/lp/soccer-leaguelist" target="_blank" rel="noopener">ABEMA サッカー</a></h3><p>日本国内向けにサッカーの無料ライブ対象試合を配信。番組ページから無料配信の試合を選べます。</p><a class="link" href="https://abema.tv/lp/soccer-leaguelist" target="_blank" rel="noopener">無料配信試合を見る ↗</a></article>
-</div>
-<h2>マイナーリーグ・大会の無料フルマッチ配信</h2>
-<div class="cards">
-<article class="card"><span class="tag">全試合ライブ無料・2026/27</span><h3><a href="https://www.youtube.com/@IndianSuperLeague" target="_blank" rel="noopener">インド｜Indian Super League (ISL)</a></h3><p>2026/27シーズンの全163試合を公式YouTubeでライブ無料配信。フルマッチを視聴できます。</p><a class="link" href="https://www.youtube.com/@IndianSuperLeague" target="_blank" rel="noopener">公式YouTubeで視聴 ↗</a></article>
-<article class="card"><span class="tag">ライブ・フルリプレイ無料</span><h3><a href="https://afl.africa/watch-afl/" target="_blank" rel="noopener">アフリカ｜African Football League (AFL)</a></h3><p>大会公式サイトでライブ配信とフルマッチのオンデマンド視聴を無料提供。過去大会のフルリプレイも掲載。</p><a class="link" href="https://afl.africa/watch-afl/" target="_blank" rel="noopener">公式ライブ配信 ↗</a><a class="link" href="https://afl.africa/watch-afl-full-match-replays/" target="_blank" rel="noopener">フルマッチリプレイ ↗</a></article>
-<article class="card"><span class="tag">リーグ・大会別の無料配信</span><h3><a href="https://www.plus.fifa.com/" target="_blank" rel="noopener">各国リーグ｜FIFA+</a></h3><p>FIFA+ではアルジェリア2部、マラウイ1部、ベネズエラ2部などの試合コンテンツを扱っています。ライブ配信・フルリプレイの対象試合はサービス内で確認できます。</p><a class="link" href="https://www.plus.fifa.com/" target="_blank" rel="noopener">リーグ別配信を探す ↗</a></article>
-</div>
-<h2>無料フルマッチの公式配信一覧</h2>
-<div class="empty">各サービスのライブ欄・試合ページから視聴できます。配信権は大会やシーズンごとに変わるため、公式ページに掲載された試合のみを対象にしています。</div>
+  <section class="version-check card" aria-live="polite">
+    <div>
+      <strong>サイト更新情報</strong>
+      <p id="versionStatus">更新情報を確認中...</p>
+    </div>
+    <button id="refreshLatest" type="button" hidden>最新版を読み込む</button>
+  </section>
+
+  <section class="league-section">
+    <div class="section-heading">
+      <div>
+        <h2>国・リーグ一覧</h2>
+        <p id="leagueSummary" class="muted" aria-live="polite">CSVデータを読み込んでいます...</p>
+      </div>
+    </div>
+    <label class="search-label" for="leagueSearch">国名・リーグ名・配信サービスで検索</label>
+    <input id="leagueSearch" class="search-input" type="search" placeholder="例：日本、Jリーグ、FIFA+" autocomplete="off">
+    <div class="table-shell">
+      <table class="league-table">
+        <thead>
+          <tr><th scope="col">国・地域</th><th scope="col">リーグ</th><th scope="col">配信サービス名</th><th scope="col">URL</th></tr>
+        </thead>
+        <tbody id="leagueTableBody">
+          <tr><td colspan="4" class="table-message">CSVデータを読み込んでいます...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>公式の無料サッカー配信サービス</h2>
+    <div class="cards">
+      <article class="card">
+        <span class="tag">無料対象試合あり</span>
+        <h3><a href="https://www.plus.fifa.com/" target="_blank" rel="noopener noreferrer">FIFA+</a></h3>
+        <p>各国リーグ・代表・大会の対象試合を配信。無料ライブやフルリプレイの対象は公式ページで確認してください。</p>
+        <a class="link" href="https://www.plus.fifa.com/" target="_blank" rel="noopener noreferrer">公式サイトを開く ↗</a>
+      </article>
+      <article class="card">
+        <span class="tag">無料対象試合あり</span>
+        <h3><a href="https://www.uefa.tv/" target="_blank" rel="noopener noreferrer">UEFA.tv</a></h3>
+        <p>女子・ユース・フットサルなどの対象コンテンツを配信。視聴条件は公式ページで確認してください。</p>
+        <a class="link" href="https://www.uefa.tv/" target="_blank" rel="noopener noreferrer">公式サイトを開く ↗</a>
+      </article>
+      <article class="card">
+        <span class="tag">無料対象試合あり</span>
+        <h3><a href="https://abema.tv/lp/soccer-leaguelist" target="_blank" rel="noopener noreferrer">ABEMA サッカー</a></h3>
+        <p>日本国内向けのサッカー配信。番組ページから無料配信対象の試合を確認できます。</p>
+        <a class="link" href="https://abema.tv/lp/soccer-leaguelist" target="_blank" rel="noopener noreferrer">配信一覧を見る ↗</a>
+      </article>
+    </div>
+  </section>
+  <section>
+    <h2>マイナーリーグ・大会の配信先</h2>
+    <div class="cards">
+      <article class="card">
+        <h3><a href="https://www.youtube.com/@IndianSuperLeague" target="_blank" rel="noopener noreferrer">インド｜Indian Super League</a></h3>
+        <p>公式YouTubeチャンネル。ライブやフルマッチの公開状況を確認できます。</p>
+        <a class="link" href="https://www.youtube.com/@IndianSuperLeague" target="_blank" rel="noopener noreferrer">公式YouTube ↗</a>
+      </article>
+      <article class="card">
+        <h3><a href="https://afl.africa/watch-afl/" target="_blank" rel="noopener noreferrer">アフリカ｜African Football League</a></h3>
+        <p>大会公式サイトのライブ配信・フルマッチコンテンツ。</p>
+        <a class="link" href="https://afl.africa/watch-afl/" target="_blank" rel="noopener noreferrer">公式配信ページ ↗</a>
+      </article>
+    </div>
+  </section>
 </main>
-<script src="./js/app.js" defer></script>
-<footer>Football Free Watch · 完全無料の公式配信先のみ掲載</footer>
-</body></html>
+<footer>Football Free Watch · 公式配信先の情報を掲載</footer>
+</body>
+</html>
