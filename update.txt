@@ -1,4 +1,4 @@
-version=2026-12-21-30
+version=2026-12-21-31
 updated_at=2026-12-21 (JST)
 data_source=data/2026/{asia,europe,africa,north-central-america,south-america,oceania}.csv
 continent_file_rule=each league row is stored in exactly one continent CSV; app.js loads and combines all six files
@@ -17,3 +17,5 @@ removed_sections=official-free-streaming-services,minor-league-streaming-links
 
 ui_release=2026-12-21-30
 filters=continent-and-free-status
+ui_compact=compact-header-search-filters-cards-and-spacing
+ui_release=2026-12-21-31
