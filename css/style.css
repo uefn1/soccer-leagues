@@ -441,3 +441,37 @@ footer { padding: 15px 12px; }
   .mobile-detail dd { font-size: .74rem; }
   .mobile-watch-link { min-height: 37px; margin-top: 8px; padding: 6px 9px; font-size: .76rem; }
 }
+
+
+/* Dense CSV result presentation */
+.table-shell { border-radius: 8px; }
+.league-table { font-size: .72rem; line-height: 1.35; }
+.league-table th { padding: 6px 8px; font-size: .68rem; }
+.league-table td { padding: 5px 8px; }
+.league-table td:nth-child(1) { min-width: 92px; }
+.league-table td:nth-child(2) { min-width: 130px; }
+.league-table td:nth-child(3) { min-width: 62px; font-size: .85rem; }
+.league-table td:nth-child(5) { min-width: 120px; }
+.league-table td:nth-child(6) { min-width: 145px; }
+.league-table td:nth-child(7) { min-width: 62px; }
+.table-message { padding: 14px !important; }
+@media (max-width: 700px) {
+  .league-mobile-list { gap: 6px; }
+  .league-mobile-card { padding: 9px 10px; border-radius: 8px; box-shadow: none; }
+  .mobile-card-top { margin-bottom: 2px; }
+  .mobile-country { font-size: .68rem; }
+  .mobile-status { min-width: 34px; padding: 1px 6px; font-size: .68rem; }
+  .mobile-league-name { margin: 0 0 6px; font-size: .88rem; line-height: 1.25; }
+  .mobile-details { grid-template-columns: 1fr 1fr; column-gap: 10px; border-top: 1px solid rgba(54,78,61,.5); }
+  .mobile-detail { display: block; min-width: 0; padding: 5px 0; border-bottom: 1px solid rgba(54,78,61,.35); }
+  .mobile-detail dt { margin-bottom: 1px; font-size: .62rem; line-height: 1.25; }
+  .mobile-detail dd { font-size: .7rem; line-height: 1.35; }
+  .mobile-watch-link { min-height: 30px; margin-top: 6px; padding: 4px 7px; border-radius: 7px; font-size: .7rem; }
+  .mobile-no-link { margin-top: 5px; font-size: .66rem; }
+  .mobile-empty { padding: 14px 10px; font-size: .8rem; }
+}
+@media (max-width: 380px) {
+  .mobile-details { grid-template-columns: 1fr; }
+  .mobile-detail { display: grid; grid-template-columns: 78px minmax(0,1fr); gap: 6px; }
+  .mobile-detail dt { margin: 0; }
+}
