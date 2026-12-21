@@ -48,6 +48,7 @@ function parseCSV(source) {
   const leagueIndex = headers.indexOf("league");
   const freeIndex = headers.indexOf("無料配信");
   const countIndex = headers.indexOf("配信試合数");
+  const regionIndex = headers.indexOf("視聴可能地域");
   const serviceIndex = headers.indexOf("配信サービス名");
   const urlIndex = headers.indexOf("url");
   if (countryIndex < 0 || leagueIndex < 0) {
@@ -59,6 +60,7 @@ function parseCSV(source) {
     league: (values[leagueIndex] || "").trim(),
     freeStatus: freeIndex < 0 ? "" : (values[freeIndex] || "").trim(),
     broadcastCount: countIndex < 0 ? "" : (values[countIndex] || "").trim(),
+    region: regionIndex < 0 ? "" : (values[regionIndex] || "").trim(),
     service: serviceIndex < 0 ? "" : (values[serviceIndex] || "").trim(),
     url: urlIndex < 0 ? "" : (values[urlIndex] || "").trim()
   })).filter(item => item.country || item.league);
@@ -84,7 +86,7 @@ function renderLeagues() {
   if (!tableBody || !searchInput) return;
   const query = searchInput.value.trim().toLocaleLowerCase();
   const filtered = leagues.filter(item =>
-    [item.country, item.league, item.freeStatus, item.broadcastCount, item.service, item.url]
+    [item.country, item.league, item.freeStatus, item.broadcastCount, item.region, item.service, item.url]
       .join(" ").toLocaleLowerCase().includes(query)
   );
 
@@ -92,7 +94,7 @@ function renderLeagues() {
   if (filtered.length === 0) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
-    cell.colSpan = 6;
+    cell.colSpan = 7;
     cell.className = "table-message";
     cell.textContent = "該当するリーグはありません。";
     row.appendChild(cell);
@@ -106,6 +108,7 @@ function renderLeagues() {
       const statusCell = appendCell(row, item.freeStatus);
       statusCell.className = "free-status";
       appendCell(row, item.broadcastCount);
+      appendCell(row, item.region);
       appendCell(row, item.service);
 
       const urlCell = document.createElement("td");
@@ -145,7 +148,7 @@ async function loadLeagues() {
     summary.textContent = "CSVデータを読み込めませんでした。";
     const row = document.createElement("tr");
     const cell = document.createElement("td");
-    cell.colSpan = 5;
+    cell.colSpan = 7;
     cell.className = "table-message";
     cell.textContent = "リーグデータの読み込みに失敗しました。ページを再読み込みしてください。";
     row.appendChild(cell);
