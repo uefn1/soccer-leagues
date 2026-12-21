@@ -1,6 +1,8 @@
-version=2026-12-21-22
+version=2026-12-21-23
 updated_at=2026-12-21 (JST)
-data_source=data/2026/leagues.csv
+data_source=data/2026/{asia,europe,africa,north-central-america,south-america,oceania}.csv
+continent_file_rule=each league row is stored in exactly one continent CSV; app.js loads and combines all six files
+continent_classification=geographical grouping; Turkey, Cyprus, Georgia, Armenia and Azerbaijan are placed in Asia; North and Central America are grouped together
 csv_columns=country,league,無料配信,配信試合数,視聴可能地域,配信サービス名,URL
 viewing_region_rule=confirmed country/territory restrictions are recorded; unknown territories are marked 公式情報で未確認; × rows are blank
 match_count_rule=all-match free rows: 全試合; partial free rows: confirmed numeric count when known, otherwise 一部試合; × rows: blank
