@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071d17">
 <meta name="description" content="無料でフル試合ライブを視聴できる公式サッカー配信先を国・リーグ別に一覧表示。">
-<meta name="site-version" content="2026-12-21-29">
+<meta name="site-version" content="2026-12-21-30">
 <title>Football Free Watch | 無料サッカー配信一覧｜2026/2027シーズン版</title>
-<link rel="stylesheet" href="./css/style.css?v=2026-12-21-10">
-<script src="./js/app.js?v=2026-12-21-11" defer></script>
+<link rel="stylesheet" href="./css/style.css?v=2026-12-21-11">
+<script src="./js/app.js?v=2026-12-21-12" defer></script>
 </head>
 <body>
 <header class="site-header">
@@ -35,6 +35,15 @@
     </div>
     <label class="search-label" for="leagueSearch">国名・リーグ名・無料判定・視聴可能地域・配信サービスで検索</label>
     <input id="leagueSearch" class="search-input" type="search" placeholder="例：日本、Jリーグ、FIFA+" autocomplete="off">
+    <div class="filter-controls" aria-label="リーグ一覧の絞り込み">
+      <div class="filter-field"><label for="continentFilter">大陸</label><select id="continentFilter" class="filter-select">
+        <option value="">すべての大陸</option><option value="asia">アジア</option><option value="europe">ヨーロッパ</option><option value="africa">アフリカ</option><option value="north-central-america">北中米</option><option value="south-america">南米</option><option value="oceania">オセアニア</option>
+      </select></div>
+      <div class="filter-field"><label for="statusFilter">無料配信</label><select id="statusFilter" class="filter-select">
+        <option value="">すべての判定</option><option value="all">⚪︎ 全試合無料</option><option value="partial">△ 一部無料</option><option value="none">× 無料配信なし</option>
+      </select></div>
+      <button id="clearFilters" class="filter-clear" type="button">フィルター解除</button>
+    </div>
     <p class="status-legend muted">⚪︎：フル試合を全試合無料で視聴可能（地域制限ありを含む）　△：一部試合のみ無料　×：無料フル試合配信なし（ハイライトのみも×）</p>
     <div class="table-shell">
       <table class="league-table">
