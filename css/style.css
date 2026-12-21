@@ -127,7 +127,9 @@ p { margin: 7px 0; }
 }
 .league-table tbody tr:hover { background: rgba(142, 240, 176, .055); }
 .league-table td:nth-child(1) { white-space: nowrap; }
-.league-table td:nth-child(4) { white-space: nowrap; }
+.league-table td:nth-child(3) { text-align: center; white-space: nowrap; font-weight: 750; }
+.league-table td:nth-child(5) { white-space: nowrap; }
+.status-legend { margin: 0 0 9px; font-size: .77rem; }
 .table-message { padding: 18px !important; color: var(--muted); text-align: center; }
 .cards {
   display: grid;
@@ -162,6 +164,6 @@ footer {
   .site-header { padding: 21px 14px 14px; }
   .wrap { padding: 0 12px; }
   .version-check { align-items: flex-start; }
-  .league-table { min-width: 650px; }
+  .league-table { min-width: 720px; }
   .table-shell { max-height: 70vh; }
 }
