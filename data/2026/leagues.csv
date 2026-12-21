@@ -1,7 +1,7 @@
 country,league,無料配信,配信サービス名,URL
 日本,Jリーグ,△,,
-韓国,K League 1,×,,
-韓国,K League 2,×,,
+韓国,K League 1,⚪︎,K LEAGUE TV（韓国国外：全試合無料ライブ）,https://tv.kleague.com/
+韓国,K League 2,⚪︎,K LEAGUE TV（韓国国外：全試合無料ライブ）,https://tv.kleague.com/
 インド,Indian Super League,⚪︎,MG Indian Super League (YouTube),https://www.youtube.com/@IndianSuperLeague
 インド,Indian Football League (旧I-League),⚪︎,Unite8 Sports (YouTube・全試合無料),https://www.youtube.com/@Unite8Sports_Official
 インドネシア,Liga 1,×,,
@@ -10,12 +10,12 @@ country,league,無料配信,配信サービス名,URL
 ベトナム,V.League 1,×,,
 香港,Hong Kong Premier League,△,on.cc / 香港本地免費電視（香港：ライブ配信・一部無料放送）,https://www.hkfa.com/news/latest-news/22571/detail
 オーストラリア,A-League Men,△,Network 10 / 10 Streaming（豪州：選択試合無料）,https://aleagues.com.au/more/where-to-watch-aleagues-mens/
-ニュージーランド,New Zealand National League,×,,
+ニュージーランド,New Zealand National League,⚪︎,DAZN内FIFA+（全試合無料・FIFA ID必要）,https://www.dazn.com/fifaplus
 イングランド,National League,×,,
 イングランド,National League North,×,,
 イングランド,National League South,×,,
 スコットランド,Scottish Championship,×,,
-ウェールズ,Cymru Premier,△,S4C / S4C Clic / BBC iPlayer / Sgorio YouTube（英国：選択試合無料）,https://www.youtube.com/@sgorio
+ウェールズ,Cymru Premier,△,S4C / S4C Clic / BBC iPlayer / Sgorio YouTube（英国：選択試合無料）・Cymru Football TV（全試合有料）,https://www.youtube.com/@sgorio
 アイルランド,League of Ireland Premier Division,△,Virgin Media Television / Virgin Media Player（アイルランド：各節1試合無料）,https://www.virginmediatelevision.ie/play/watch-league-of-ireland-live-tv/
 北アイルランド,NIFL Premiership,×,,
 アイスランド,Besta deild karla,×,,
@@ -60,7 +60,7 @@ country,league,無料配信,配信サービス名,URL
 カメルーン,Elite One Cameroon,×,,
 アンゴラ,Girabola,×,,
 ブラジル,Campeonato Brasileiro Serie B,△,SportyNet Brasil (YouTube・年間76試合無料) / Xsports（無料放送対象試合）,https://www.youtube.com/@SportyNetBrasil
-ブラジル,Campeonato Brasileiro Serie C,×,,
+ブラジル,Campeonato Brasileiro Serie C,△,SportyNet Brasil（ブラジル：109試合無料配信・2026年実績）,https://www.youtube.com/@SportyNetBrasil
 アルゼンチン,Primera Nacional,×,,
 ウルグアイ,Uruguayan Segunda Division,×,,
 チリ,Primera B Chile,×,,
