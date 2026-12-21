@@ -80,7 +80,9 @@ country,league,無料配信,配信サービス名,URL
 カナダ,Canadian Premier League,△,CBC / CBC Gem（カナダ：選択試合無料）・TSN / OneSoccer（有料）,https://www.cplsoccer.com/watch
 サウジアラビア,Saudi First Division,⚪︎,Thmanyah（中東・北アフリカの対象地域：全試合無料配信・SD画質／Arabsat Badr 8衛星放送）,https://thmanyah.com/
 UAE,UAE First Division League,⚪︎,DAZN（全試合無料・地域制限あり）・Sharjah Sports（UAE国内：一部試合無料放送）,https://www.dazn.com/
-カタール,Qatar Second Division,×,,
+カタール,Qatar Second Division,△,Al Kass（カタール：2026/27 Jetour League公式放送局・無料放送／オンライン視聴は地域制限の可能性）,https://shoof.alkass.net/
+カタール,Qatar Stars League,△,Al Kass（全試合放送・無料ライブ配信／オンライン視聴は地域制限の可能性）,https://shoof.alkass.net/
+イングランド,EFL Championship,△,ITV1 / ITVX（英国：年間10試合を無料放送・配信）,https://www.itv.com/football
 イラク,Iraqi Premier League,×,,
 ヨルダン,Jordan Pro League,×,,
 レバノン,Lebanese Premier League,×,,
@@ -92,3 +94,4 @@ UAE,UAE First Division League,⚪︎,DAZN（全試合無料・地域制限あり
 オーストラリア,National Premier Leagues Northern NSW,⚪︎,Northern NSW Football YouTube（2026年：全試合無料ライブ）,https://northernnswfootball.com.au/competitions/npl
 オーストラリア,National Premier Leagues South Australia,⚪︎,FSA Leagues YouTube（男子NPL・女子NPL・State League One全試合無料ライブ）,https://www.youtube.com/@FSALeagues
 オーストラリア,National Premier Leagues Victoria,△,NPL Victoria YouTube（2026年：一部試合・決勝を無料ライブ）,https://www.youtube.com/@nplvictoria
+
