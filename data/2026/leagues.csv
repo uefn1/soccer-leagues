@@ -78,8 +78,8 @@ country,league,無料配信,配信サービス名,URL
 アメリカ,USL Championship,⚪︎,USL YouTube（カナダ・東半球：全試合無料）,https://www.youtube.com/@USL
 アメリカ,USL League One,△,CBS Sports Golazo Network（米国：一部試合無料）,https://www.cbssports.com/watch/cbs-sports-golazo-network/
 カナダ,Canadian Premier League,△,CBC / CBC Gem（カナダ：選択試合無料）・TSN / OneSoccer（有料）,https://www.cplsoccer.com/watch
-サウジアラビア,Saudi First Division,△,Thmanyah（中東・北アフリカ：無料衛星放送／Arabsat Badr 8・無料チャンネル）,https://thmanyah.com/
-UAE,UAE First Division League,△,DAZN（全試合無料配信・地域制限あり）・Sharjah Sports（UAE国内：一部試合無料放送）,https://www.dazn.com/
+サウジアラビア,Saudi First Division,⚪︎,Thmanyah（中東・北アフリカの対象地域：全試合無料配信・SD画質／Arabsat Badr 8衛星放送）,https://thmanyah.com/
+UAE,UAE First Division League,⚪︎,DAZN（全試合無料・地域制限あり）・Sharjah Sports（UAE国内：一部試合無料放送）,https://www.dazn.com/
 カタール,Qatar Second Division,×,,
 イラク,Iraqi Premier League,×,,
 ヨルダン,Jordan Pro League,×,,
