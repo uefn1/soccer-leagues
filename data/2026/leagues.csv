@@ -3,13 +3,13 @@ country,league,無料配信,配信サービス名,URL
 韓国,K League 1,×,,
 韓国,K League 2,×,,
 インド,Indian Super League,⚪︎,MG Indian Super League (YouTube),https://www.youtube.com/@IndianSuperLeague
-インド,I-League,⚪︎,Unite8 Sports (YouTube),https://www.youtube.com/@Unite8Sports_Official
+インド,Indian Football League (旧I-League),⚪︎,Unite8 Sports (YouTube・全試合無料),https://www.youtube.com/@Unite8Sports_Official
 インドネシア,Liga 1,×,,
 タイ,Thai League 1,×,,
 マレーシア,Malaysia Super League,×,,
 ベトナム,V.League 1,×,,
 香港,Hong Kong Premier League,△,,
-オーストラリア,A-League Men,△,,
+オーストラリア,A-League Men,△,Network 10 / 10 Streaming（豪州：選択試合無料）,https://aleagues.com.au/more/ways-to-watch-the-aleagues/
 ニュージーランド,New Zealand National League,×,,
 イングランド,National League,×,,
 イングランド,National League North,×,,
@@ -45,8 +45,8 @@ country,league,無料配信,配信サービス名,URL
 モロッコ,Botola 2,×,,
 チュニジア,Ligue 2 Tunisia,×,,
 エジプト,Egyptian Second Division,×,,
-ガーナ,Ghana Premier League,×,,
-ナイジェリア,Nigeria Premier Football League,△,,
+ガーナ,Ghana Premier League,△,TV3 Ghana / Onua TV（ガーナ：一部試合無料）,https://www.gpl.com.gh/watch
+ナイジェリア,Nigeria Premier Football League,△,NPFL公式YouTube（選択試合ライブ無料）,https://www.youtube.com/@NigeriaPFL
 ケニア,Kenyan Premier League,×,,
 ウガンダ,Uganda Premier League,×,,
 タンザニア,Tanzanian Premier League,×,,
@@ -59,7 +59,7 @@ country,league,無料配信,配信サービス名,URL
 コートジボワール,Ligue 1 Cote d'Ivoire,×,,
 カメルーン,Elite One Cameroon,×,,
 アンゴラ,Girabola,×,,
-ブラジル,Campeonato Brasileiro Serie B,×,,
+ブラジル,Campeonato Brasileiro Serie B,△,SportyNet Brasil (YouTube・年間76試合無料) / Xsports（無料放送対象試合）,https://www.youtube.com/@SportyNetBrasil
 ブラジル,Campeonato Brasileiro Serie C,×,,
 アルゼンチン,Primera Nacional,×,,
 ウルグアイ,Uruguayan Segunda Division,×,,
@@ -75,7 +75,7 @@ country,league,無料配信,配信サービス名,URL
 ホンジュラス,Liga Nacional Honduras,×,,
 エルサルバドル,Primera Division El Salvador,×,,
 メキシコ,Liga de Expansion MX,×,,
-アメリカ,USL Championship,△,,
+アメリカ,USL Championship,⚪︎,USL YouTube（カナダ・東半球：全試合無料）,https://www.youtube.com/@USL
 アメリカ,USL League One,△,,
 カナダ,Canadian Premier League,△,,
 サウジアラビア,Saudi First Division,×,,
