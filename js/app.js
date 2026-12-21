@@ -47,6 +47,7 @@ function parseCSV(source) {
   const countryIndex = headers.indexOf("country");
   const leagueIndex = headers.indexOf("league");
   const freeIndex = headers.indexOf("無料配信");
+  const countIndex = headers.indexOf("配信試合数");
   const serviceIndex = headers.indexOf("配信サービス名");
   const urlIndex = headers.indexOf("url");
   if (countryIndex < 0 || leagueIndex < 0) {
@@ -57,6 +58,7 @@ function parseCSV(source) {
     country: (values[countryIndex] || "").trim(),
     league: (values[leagueIndex] || "").trim(),
     freeStatus: freeIndex < 0 ? "" : (values[freeIndex] || "").trim(),
+    broadcastCount: countIndex < 0 ? "" : (values[countIndex] || "").trim(),
     service: serviceIndex < 0 ? "" : (values[serviceIndex] || "").trim(),
     url: urlIndex < 0 ? "" : (values[urlIndex] || "").trim()
   })).filter(item => item.country || item.league);
@@ -82,7 +84,7 @@ function renderLeagues() {
   if (!tableBody || !searchInput) return;
   const query = searchInput.value.trim().toLocaleLowerCase();
   const filtered = leagues.filter(item =>
-    [item.country, item.league, item.freeStatus, item.service, item.url]
+    [item.country, item.league, item.freeStatus, item.broadcastCount, item.service, item.url]
       .join(" ").toLocaleLowerCase().includes(query)
   );
 
@@ -90,7 +92,7 @@ function renderLeagues() {
   if (filtered.length === 0) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
-    cell.colSpan = 5;
+    cell.colSpan = 6;
     cell.className = "table-message";
     cell.textContent = "該当するリーグはありません。";
     row.appendChild(cell);
@@ -103,6 +105,7 @@ function renderLeagues() {
       appendCell(row, item.league);
       const statusCell = appendCell(row, item.freeStatus);
       statusCell.className = "free-status";
+      appendCell(row, item.broadcastCount);
       appendCell(row, item.service);
 
       const urlCell = document.createElement("td");
