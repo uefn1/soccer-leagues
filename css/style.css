@@ -164,6 +164,7 @@ p { margin: 7px 0; }
   font-size: .78rem;
   line-height: 1.8;
 }
+.league-mobile-list { display: none; }
 .table-shell {
   overflow: auto;
   max-height: 68vh;
@@ -258,8 +259,117 @@ footer {
   .wrap { padding: 0 14px; }
   .version-check { align-items: flex-start; flex-direction: column; }
   .version-check button { width: 100%; }
-  .league-table { min-width: 900px; }
-  .table-shell { max-height: 66vh; }
+  .table-shell { display: none; }
+  .league-mobile-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+  .league-mobile-card {
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: linear-gradient(145deg, #172d20, #0e1e15);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .13);
+  }
+  .mobile-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 7px;
+  }
+  .mobile-country {
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 650;
+  }
+  .mobile-status {
+    flex: 0 0 auto;
+    min-width: 42px;
+    padding: 3px 9px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: rgba(255, 255, 255, .04);
+    color: var(--text);
+    font-size: .75rem;
+    font-weight: 850;
+    text-align: center;
+  }
+  .mobile-status[data-status="all"] {
+    border-color: rgba(165, 243, 107, .45);
+    background: rgba(165, 243, 107, .1);
+    color: var(--green);
+  }
+  .mobile-status[data-status="partial"] {
+    border-color: rgba(244, 199, 107, .45);
+    background: rgba(244, 199, 107, .09);
+    color: var(--amber);
+  }
+  .mobile-status[data-status="none"] {
+    border-color: rgba(241, 139, 130, .35);
+    color: var(--red);
+  }
+  .mobile-league-name {
+    margin: 0 0 12px;
+    font-size: 1.05rem;
+    line-height: 1.35;
+    letter-spacing: -.015em;
+  }
+  .mobile-details {
+    display: grid;
+    gap: 0;
+    margin: 0;
+    border-top: 1px solid rgba(54, 78, 61, .65);
+  }
+  .mobile-detail {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(54, 78, 61, .45);
+  }
+  .mobile-detail dt {
+    color: var(--muted);
+    font-size: .73rem;
+  }
+  .mobile-detail dd {
+    min-width: 0;
+    margin: 0;
+    color: #e0e9df;
+    font-size: .8rem;
+    overflow-wrap: anywhere;
+  }
+  .mobile-watch-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-top: 12px;
+    padding: 9px 12px;
+    border: 1px solid rgba(165, 243, 107, .38);
+    border-radius: 9px;
+    background: rgba(165, 243, 107, .08);
+    color: #c5f49e;
+    font-size: .82rem;
+    font-weight: 750;
+    text-align: center;
+  }
+  .mobile-watch-link:hover { background: rgba(165, 243, 107, .15); text-decoration: none; }
+  .mobile-no-link {
+    display: block;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: .76rem;
+  }
+  .mobile-empty {
+    padding: 22px 14px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
   .card { padding: 16px; }
   .cards { gap: 10px; }
 }
